@@ -9,6 +9,7 @@ A private notebook for Kiefer and Ashley to work through the big conversations b
 - **Each phone keeps its own answers.** Everything is saved on the device (localStorage). There are no accounts and no server.
 - **Sharing is a link.** "Send my answers" packs your answers, your statement, and the shared notes and lists into a link (compressed into the URL itself). Opening it on the other phone adds them. Newer edits win; nothing is deleted.
 - **Private journal** never leaves the phone and is never included in a link.
+- **Light or dark:** the sun/moon button in the header switches themes. It follows the phone until you tap it, then remembers your choice.
 - **Install it** from Safari or Chrome with "Add to Home Screen". It works offline.
 - **Nothing personal is in this repo.** The code is public; the answers only exist on your phones and in the links you send each other.
 

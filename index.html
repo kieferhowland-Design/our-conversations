@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#24489a">
+<script>try{const t=localStorage.getItem('oc-theme');if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +37,9 @@ h3{font-family:Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.3;m
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 2px}
 .brand{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:16px;color:var(--soft);text-decoration:none}
 .whos{font-size:14px;display:flex;align-items:center;gap:6px}
+.themebtn{width:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:none}
+.themebtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bare>.wrap>main>.themebtn{position:absolute;top:calc(14px + env(safe-area-inset-top));right:max(4vw,16px)}
 main{padding:8px 0 120px}
 .bare main{padding-bottom:40px}
 .sm{font-size:14px;color:var(--soft)}
@@ -159,43 +163,43 @@ const ST=[['aligned','Aligned'],['workable','Different, but workable'],['again',
 const T=(id,t,p,q)=>({id,t,p,q});
 const MODS=[
 {id:'m0',t:'Where We Are',d:'Our starting point: what six years, mostly apart, have made of us.',items:[
-T('t0-1','Our story so far',['What has long distance given us?','What has it cost us?','How have we each changed in the last 2 years?'],['What do you miss most about being in the same place?','What are you most proud of about us?']),
-T('t0-2','What engagement means to each of us',['What is engagement for?','What should be settled before it?',"What's okay to figure out during it?"],['Is there a version of "engaged" that would feel right to both of us?'])]},
+T('t0-1','Our story so far',['What has long distance given us?','What has it cost us?','How have we each changed in the last two years?'],['What do you miss most about being in the same place?','What are you most proud of about us?']),
+T('t0-2','What engagement means to each of us',['What is engagement for?','What should be settled before it?',"What's okay to figure out during it?"],['What version of "engaged" would feel right to both of us?'])]},
 {id:'m1',t:'Engagement & Timeline',d:'When, how, and what needs to happen first.',items:[
-T('t1-1','What "enough time together" looks like',['How many months living in the same city feels like enough?','What would we need to do together in that time (travel, a hard week, holidays with family, a budget together)?'],['Can we turn "enough time" into something concrete, with a check-in date?']),
+T('t1-1','What "enough time together" looks like',['How many months living in the same city feels like enough?','What do we need to do together in that time (travel, a hard week, holidays with family, a shared budget)?'],['Can we turn "enough time" into something concrete, with a check-in date?']),
 T('t1-2','Ending the distance',['Where could we both realistically live in the next 6 to 12 months?','Who would move, and what would it cost them?'],["What's our target date to be in the same city?"]),
-T('t1-3','Counseling: pre-engagement vs. premarital',['What would you want a counselor to help us with?','Pastor, Christian counselor, or both?'],['Can we start counseling now, while dating, and keep it going through engagement?']),
-T('t1-4','Engagement and wedding expectations',['How long an engagement?','Big wedding, small wedding, elopement?','How involved do you want to be in the proposal?'],['What matters most to each of us about the wedding day, and why?']),
-T('t1-5','Living together and physical boundaries',['What are our convictions about living together before marriage?','About physical intimacy while dating and engaged?'],['How do we honor both of our convictions while living in the same place?'])]},
-{id:'m2',t:'Faith & Beliefs',d:"Separate what's core (must agree) from what's secondary (can differ and still be one family).",items:[
-T('t2-1','How we read the Bible',['How do you understand the authority of Scripture?','Literal vs. contextual reading?','Which passages shape how you live most?'],['Where do our interpretations differ, and does it show up in daily life or mostly in ideas?']),
-T('t2-2','Faith in practice',['Church attendance, denomination, community group, serving?','Prayer and devotions together?'],['What does a shared spiritual life look like week to week?']),
-T('t2-3','Sexuality',['Our convictions about sex and marriage.','How we view and treat people whose sexuality or choices differ from our beliefs.'],['Where do we agree?','Where would a difference affect our home, kids, friendships, or church choice?']),
-T('t2-4','Alcohol and lifestyle',["What's healthy drinking to you?",'Partying, going out, nightlife?','What role should alcohol have in our home?'],['This has been a hard topic for us before. What did we learn, and what do we each need from the other now?']),
-T('t2-5','Raising a family in faith',['Kids or no kids, how many, when?','How would we raise them in faith?','School choices?'],['What do we want our kids to see in our marriage?']),
-T('t2-6','Calling and service',['How does faith shape career choices?','Missions, giving, tithing, volunteering?'],['If one of us felt called to missions, what would that mean for the other?'])]},
+T('t1-3','Counseling: pre-engagement vs. premarital',['What would you want a counselor to help us with?','A pastor, a Christian counselor, or both?'],['Can we start counseling now, while dating, and keep going through the engagement?']),
+T('t1-4','Engagement and wedding expectations',['How long should the engagement be?','Big wedding, small wedding, or elopement?','How involved do you want to be in the proposal?'],['What matters most to each of us about the wedding day, and why?']),
+T('t1-5','Living together and physical boundaries',['What are our convictions about living together before marriage?','What are our convictions about physical intimacy while dating and engaged?'],['How do we honor both of our convictions while living in the same place?'])]},
+{id:'m2',t:'Faith & Beliefs',d:"Separate what's core (we must agree) from what's secondary (we can differ and still be one family).",items:[
+T('t2-1','How we read the Bible',['How do you understand the authority of Scripture?','Do you read it literally, in context, or a mix of both?','Which passages shape how you live most?'],['Where do our interpretations differ, and does it show up in daily life or mostly in ideas?']),
+T('t2-2','Faith in practice',['What should church look like for us: attendance, denomination, community group, serving?','Do you want to pray and read Scripture together?'],['What does a shared spiritual life look like week to week?']),
+T('t2-3','Sexuality',['What are our convictions about sex and marriage?','How do we view and treat people whose sexuality or choices differ from our beliefs?'],['Where do we agree?','Where would a difference affect our home, kids, friendships, or church choice?']),
+T('t2-4','Alcohol and lifestyle',["What's healthy drinking to you?",'How do you feel about partying and nightlife?','What role should alcohol have in our home?'],['This has been a hard topic for us before. What did we learn, and what does each of us need from the other now?']),
+T('t2-5','Raising a family in faith',['Do you want kids? How many, and when?','How would we raise them in faith?','What kind of schooling would we choose?'],['What do we want our kids to see in our marriage?']),
+T('t2-6','Calling and service',['How does faith shape our career choices?','Where do missions, giving, tithing and volunteering fit?'],['If one of us felt called to missions, what would that mean for the other?'])]},
 {id:'m3',t:'Career, Money & Future',d:'Work, money, and where we build a life.',items:[
-T('t3-1',"Kiefer's paths",['Freelance design: turn LinkedIn presence into a client pipeline.','Business with Curtis: generate ideas together and use it to feed freelance work.','Real estate: license, experience, maybe a brokerage after about 5 years.','Missionary work: serve full time through missions.','Traditional design job: back to Teague or another design firm.','Storage business (current): small steady income, not enough for a household alone.'],['Which of these can be combined?','Which need a decision soon?','Which would require Ashley to move or change her life?']),
-T('t3-2',"Ashley's paths",['What does she want to do next?','Stay in Germany, come back, which city, which field?'],['Whose career leads in the next 2 years, and how do we take turns?']),
-T('t3-3','Where we live',['Seattle, Kentucky, Germany, somewhere new?','Near family or not?'],['Top 3 places we could both see building a life.']),
-T('t3-4','Money',['Debts, savings, spending habits, giving.','How much income do we need to feel stable?','Joint or separate accounts?'],['What does financial security look like to each of us?','How much risk (freelance, startups, missions) can we live with?']),
-T('t3-5','The 5-year picture',['Describe an ordinary Tuesday 5 years from now.'],['Where do our pictures overlap?'])]},
+T('t3-1',"Kiefer's paths",['Freelance design: turn LinkedIn presence into a client pipeline.','Business with Curtis: generate ideas together and use them to feed freelance work.','Real estate: get licensed, build experience, maybe open a brokerage after about five years.','Missionary work: serve full time in missions.','Traditional design job: back to Teague or another design firm.','Storage business (current): small steady income, not enough for a household alone.'],['Which of these can be combined?','Which need a decision soon?','Which would require Ashley to move or change her life?']),
+T('t3-2',"Ashley's paths",['What do you want to do next?','Stay in Germany or come back? Which city, and which field?'],['Whose career leads in the next 2 years, and how do we take turns?']),
+T('t3-3','Where we live',['Seattle, Kentucky, Germany, or somewhere new?','Do we want to live near family?'],['Top 3 places we could both see building a life.']),
+T('t3-4','Money',['How do you handle debt, savings, spending and giving?','How much income do we need to feel stable?','Do we want joint or separate accounts?'],['What does financial security look like to each of us?','How much risk (freelance, startups, missions) can we live with?']),
+T('t3-5','The 5-year picture',['Describe an ordinary Tuesday five years from now.'],['Where do our pictures overlap?'])]},
 {id:'m4',t:'Everyday Life & Foundations',d:'The daily habits a marriage actually runs on.',items:[
-T('t4-1','Communication and conflict',['How do you handle conflict: avoid, pursue, shut down?','What helps you feel heard?'],['Long distance trained us to keep things flat to get by. What do we want instead now?']),
+T('t4-1','Communication and conflict',['How do you handle conflict: avoid it, pursue it, or shut down?','What helps you feel heard?'],['Long distance trained us to keep things flat to get by. What do we want instead now?']),
 T('t4-2','Connection rhythms',['How often do we need real conversation, date nights, time alone, time with friends?'],["What's one rhythm we can start now, even before we're in the same place?"]),
-T('t4-3','Family and in-laws',['How involved are our families?','Holidays?','Expectations from parents?'],['What boundaries might we need?']),
-T('t4-4','Home and roles',['Chores, cooking, who handles what.','How do we make decisions?'],['What did our parents model that we want to keep or change?']),
-T('t4-5','Adventure and lifestyle',['Travel, outdoors, van trips, risk.','How much adventure vs. stability?'],["What's one shared adventure we want in the next year?"]),
+T('t4-3','Family and in-laws',['How involved should our families be?','How do we split the holidays?','What do our parents expect from us?'],['What boundaries might we need?']),
+T('t4-4','Home and roles',['Who handles chores, cooking and the rest?','How do we make decisions?'],['What did our parents model that we want to keep or change?']),
+T('t4-5','Adventure and lifestyle',['How much travel, time outdoors, van trips and risk do you want?','How do we balance adventure and stability?'],["What's one shared adventure we want in the next year?"]),
 T('t4-6','Past hurts and trust',['Is there anything unresolved from the last six years?'],['What would help rebuild trust or closeness where it feels thin?']),
-T('t4-7','Love and appreciation',['How do you most feel loved?','What does the other person do that you rarely mention?'],['One thing each of us can do this week.'])]},
+T('t4-7','Love and appreciation',['How do you most feel loved?','What does the other person do that you love but rarely mention?'],['What is one thing each of us can do this week?'])]},
 {id:'m5',t:'Our Question List',d:'Every question gets a His answer and a Hers answer. Add your own anytime.',cats:{
-'Home & Lifestyle':['How many years until living in a house?','Horses? A little farm?','Greenhouse and garden?','Tattoos?','How do you feel about unexpected guests showing up at our home?'],
-'Kids & Parenting':['How many years until having kids?','Child vaccinations?','What type of education for our kids?','Religious teaching: church, Sunday school, godparents, youth groups?','How would we support a child who came out as gay or trans?'],
-'Money':["What's your goal income?",'Do you believe in shared accounts?','What are your investment goals?','How do you want to handle our finances overall?',"What's the most you would spend on a single purchase without consulting me first?",'How do you feel about debt: student loans, credit cards, or financing large purchases?','How do you feel about lending money to friends or family?'],
-'Faith & Worldview':['Evolution?','Politics?'],
-'Emotions & Communication':['Do you prefer to process emotions alone before discussing them, or talk things out immediately?','What is your approach to apologizing and forgiving?','How do you want to be supported in times of crisis or grief?','What are your biggest fears about marriage, and how do we address them?','How do you define a successful marriage?'],
-'Boundaries & Commitment':['How do you feel about setting boundaries with family and in-laws?','How do you feel about each of us having close friends of the opposite sex?',"What's your stance on gossip: do you vent about our relationship to friends or family?",'Is there anything you think should remain 100% private between us?','If one of us becomes seriously ill or disabled, what do you see as our responsibilities to each other?']}},
-{id:'m6',t:'Counseling & Next Steps',d:'Our shared checklist.',track:['Agree on a counselor or pastor (start while dating)','Take a couples assessment together','Set a target date to live in the same city','Define "enough time together" in concrete terms, with a check-in date','Work through Modules 0 to 4 (about one topic per week)','Both answer every question in Our Question List','Revisit the engagement conversation on our check-in date']}];
+'Home & Lifestyle':['How many years until we live in a house?','Horses? A little farm?','A greenhouse and a garden?','How do you feel about tattoos?','How do you feel about unexpected guests showing up at our home?'],
+'Kids & Parenting':['How many years until we have kids?','How do you feel about childhood vaccinations?','What kind of education do you want for our kids?','How should we teach our kids about faith: church, Sunday school, godparents, youth group?','How would we support a child who came out as gay or trans?'],
+'Money':["What's your goal income?",'Do you want shared bank accounts?','What are your investment goals?','How do you want to handle our finances overall?',"What's the most you would spend on a single purchase without consulting me first?",'How do you feel about debt: student loans, credit cards, or financing large purchases?','How do you feel about lending money to friends or family?'],
+'Faith & Worldview':['What do you believe about evolution?','Where do you stand politically, and how much does it matter to you?'],
+'Emotions & Communication':['Do you prefer to process emotions alone first, or talk things out right away?','What is your approach to apologizing and forgiving?','How do you want to be supported in times of crisis or grief?','What are your biggest fears about marriage, and how do we address them?','How do you define a successful marriage?'],
+'Boundaries & Commitment':['How do you feel about setting boundaries with family and in-laws?','How do you feel about each of us having close friends of the opposite sex?',"Is it okay to vent about our relationship to friends or family?",'Is there anything that should stay completely private between us?','If one of us becomes seriously ill or disabled, what do you see as our responsibilities to each other?']}},
+{id:'m6',t:'Counseling & Next Steps',d:'Our shared checklist.',track:['Agree on a counselor or pastor (start while dating)','Take a couples assessment together','Set a target date to live in the same city','Define "enough time together" in concrete terms, with a check-in date','Work through the conversations, about one topic a week','Both answer every question in Our Question List','Revisit the engagement conversation on our check-in date']}];
 let qn=0;const m5=MODS[5];m5.items=[];for(const [c,qs] of Object.entries(m5.cats))for(const q of qs)m5.items.push({id:'q'+(++qn),t:q,cat:c});
 MODS[6].items=MODS[6].track.map((t,i)=>({id:'k'+(i+1),t}));
 
@@ -206,7 +210,7 @@ const TRACK=MODS.find(m=>m.track);
 const TREAT=[['warm','Warm and involved'],['busy','Loving, but busy'],['strict','Strict or distant'],['hurt','In ways that hurt'],['na','Prefer not to say']];
 const QZ=[
 {k:'where',s:'Your family',q:'Where did you mostly grow up?',o:[['city','A city'],['suburb','The suburbs'],['town','A small town'],['rural','The country or a farm'],['moved','We moved around a lot']]},
-{k:'family',s:'Your family',q:'Who raised you?',o:[['both','Both my parents, together'],['one','Mostly one parent'],['split','My parents split, I went back and forth'],['step','A parent and a step-parent'],['other','Grandparents or other family']]},
+{k:'family',s:'Your family',q:'Who raised you?',o:[['both','Both my parents, together'],['one','Mostly one parent'],['split','My parents split and I went between them'],['step','A parent and a step-parent'],['other','Grandparents or other family']]},
 {k:'apart',s:'Your family',q:'What happened between your parents?',if:a=>['one','split','step'].includes(a.family),o:[['divorce','They divorced or separated'],['death','A parent passed away'],['never','They were never together'],['na','Prefer not to say']]},
 {k:'age',s:'Your family',q:a=>a.apart==='death'?'How old were you when your parent died?':'How old were you when they split?',if:a=>['divorce','death'].includes(a.apart),o:[['u5','Under 5'],['5-12','5 to 12'],['13-18','13 to 18'],['adult','An adult']]},
 {k:'other',s:'Your family',q:'How present was your other parent?',if:a=>['divorce','never'].includes(a.apart),o:[['lot','A lot'],['some','Some'],['little','Very little'],['none','Not at all']]},
@@ -216,20 +220,20 @@ const QZ=[
 {k:'mom',s:'Your family',q:'How did your mother treat you?',if:a=>a.family==='both',o:TREAT},
 {k:'main',s:'Your family',q:a=>a.family==='other'?'How did the people who raised you treat you?':'How did the parent who raised you treat you?',if:a=>a.family&&a.family!=='both',o:TREAT},
 {k:'sib',s:'Your family',q:'Where do you fall among siblings?',o:[['only','Only child'],['oldest','Oldest'],['middle','Somewhere in the middle'],['youngest','Youngest']]},
-{k:'fin',s:'Money',q:'Growing up, money was…',o:[['tight','Tight, we went without'],['careful','Enough, but careful'],['comfortable','Comfortable'],['plenty','Plenty']]},
-{k:'talk',s:'Money',q:'How did your family talk about money?',o:[['open','Openly, I knew the details'],['some','Sometimes'],['private','Rarely, it was private'],['fights','It caused fights']]},
-{k:'lesson',s:'Money',q:'The main money lesson at home was…',o:[['save','Save it and be careful'],['enjoy','Enjoy it, it comes and goes'],['give','Give generously, it isn’t ours'],['worry','Worry about it'],['none','I never really learned one']]},
+{k:'fin',s:'Money',q:'Growing up, money was…',o:[['tight','Tight, and we often went without'],['careful','Enough, but careful'],['comfortable','Comfortable'],['plenty','Plenty']]},
+{k:'talk',s:'Money',q:'How did your family talk about money?',o:[['open','Openly, and I knew the details'],['some','Sometimes'],['private','Rarely. It was private'],['fights','It caused fights']]},
+{k:'lesson',s:'Money',q:'The main money lesson at home was…',o:[['save','Save it and be careful'],['enjoy','Enjoy it while you have it'],['give','Give it away generously'],['worry','Worry about it'],['none','I never really learned one']]},
 {k:'handled',s:'Money',q:'Who handled money at home?',if:a=>a.family==='both'||a.family==='step',o:[['dad','Mostly Dad'],['mom','Mostly Mom'],['both','Both, together'],['unsure','Not sure']]},
 {k:'conflict',s:'Feelings and conflict',q:'When there was conflict at home, it…',o:[['talked','Got talked through'],['loud','Got loud, then passed'],['quiet','Went quiet and got swept under'],['scary','Was scary']]},
 {k:'feel',s:'Feelings and conflict',q:'Showing feelings at home was…',o:[['encouraged','Encouraged'],['some','Okay for some feelings'],['private','Kept private'],['discouraged','Discouraged']]},
 {k:'love',s:'Feelings and conflict',q:'Love at home was mostly shown by…',o:[['words','Words'],['time','Time together'],['touch','Hugs and affection'],['acts','Doing things for each other'],['gifts','Gifts'],['hard','Hard to say']]},
-{k:'sorry',s:'Feelings and conflict',q:'After a fight, did people apologise?',o:[['yes','Yes, clearly'],['moved','Not really, things just moved on'],['rarely','Rarely or never']]},
+{k:'sorry',s:'Feelings and conflict',q:'After a fight, did people apologize?',o:[['yes','Yes, clearly'],['moved','Not really. Things just moved on'],['rarely','Rarely or never']]},
 {k:'faith',s:'Faith',q:'Faith at home was…',o:[['central','Central, every day'],['sunday','Mostly a Sunday thing'],['quiet','There, but quiet'],['none','Not part of it'],['own','I came to faith on my own']]},
 {k:'faithfelt',s:'Faith',q:'How did faith at home feel?',if:a=>['central','sunday','quiet'].includes(a.faith),o:[['life','Life-giving'],['good','Mostly good'],['rules','Heavy on rules'],['hurt','Hard or hurtful']]},
-{k:'keep',s:'Looking ahead',q:'One thing from your family you want to keep',text:'A tradition, a habit, a way of being…'},
+{k:'keep',s:'Looking ahead',q:'One thing from your family you want to keep',text:'A tradition, a habit, a way of doing things…'},
 {k:'change',s:'Looking ahead',q:'One thing you want to do differently',text:'Something you want our home to do better…'}];
 const QK=Object.fromEntries(QZ.map(q=>[q.k,q]));
-const SHORT={where:'Grew up',family:'Raised by',apart:'Parents',age:'Age then',other:'Other parent',stepp:'Step-parent',marriage:"Parents' marriage",dad:'Father',mom:'Mother',main:'Parent who raised me',sib:'Siblings',fin:'Money',talk:'Money talk',lesson:'Money lesson',handled:'Who handled money',conflict:'Conflict',feel:'Feelings',love:'Love shown by',sorry:'Apologies',faith:'Faith at home',faithfelt:'Faith felt',keep:'Want to keep',change:'Want to change'};
+const SHORT={where:'Grew up',family:'Raised by',apart:'Parents',age:'Age at the time',other:'Other parent',stepp:'Step-parent',marriage:"Parents' marriage",dad:'Father',mom:'Mother',main:'Parent who raised me',sib:'Siblings',fin:'Money',talk:'Money talk',lesson:'Money lesson',handled:'Who handled money',conflict:'Conflict',feel:'Feelings',love:'Love shown by',sorry:'Apologies',faith:'Faith at home',faithfelt:'Faith felt',keep:'Want to keep',change:'Want to change'};
 const qText=(q,a)=>typeof q.q==='function'?q.q(a):q.q;
 const optLabel=(k,v)=>{const q=QK[k];if(!q||v==null||v==='')return '';if(q.text)return String(v);const o=(q.o||[]).find(x=>x[0]===v);return o?o[1]:''};
 const steps=a=>QZ.filter(q=>!q.if||q.if(a));
@@ -323,11 +327,11 @@ function payload(){const p={v:1,from:me,at:Date.now()};
 async function openCode(code){
   try{pending=clean(await dec(code))}catch(e){toast("That link didn't work. Ask for a fresh one.");return}
   const n=Object.keys(pending.answers).length,own=pending.from===me;
-  modal(`<h3>${own?'Restore your own answers?':`Add ${esc(NM[pending.from])}'s answers?`}</h3><p class="lead" style="margin:10px 0">${n} answer${n===1?'':'s'}, plus shared notes and lists. Newer edits win; nothing on this phone is deleted.</p><div class="row"><button class="primary" style="width:auto;margin:0;padding:0 18px" data-doimport>Add them</button><button data-close>Cancel</button></div>`);
+  modal(`<h3>${own?'Restore your own answers?':`Add ${esc(NM[pending.from])}'s answers?`}</h3><p class="lead" style="margin:10px 0">${n} answer${n===1?'':'s'}, plus shared notes and lists. Newer edits win, and nothing on this phone is deleted.</p><div class="row"><button class="primary" style="width:auto;margin:0;padding:0 18px" data-doimport>Add them</button><button data-close>Cancel</button></div>`);
 }
 function stripHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
 async function sendMine(){
-  if(!me){toast('Pick who you are first.');return}
+  if(!me){toast('Choose who you are first.');return}
   const url=location.origin+location.pathname+'#import='+await enc(payload());
   const text=`${NM[me]}'s answers for Our Conversations. Open this link to add them to your app.`;
   try{if(navigator.share){await navigator.share({title:'Our Conversations',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -347,11 +351,11 @@ function answers(it){const id=it.id,order=me?[me,pt()]:['his','hers'];
    return `<div class="ans mine ${s}"><div class="lab"><b>Your answer</b><span data-saved="${esc(id+'__'+s)}">${a.at?'Saved '+esc(ago(a.at)):''}</span></div><textarea data-ans="${esc(id)}" aria-label="Your answer" placeholder="Write your answer…">${esc(a.text||'')}</textarea>${r&&has(id,me)?`<p class="got"><b>${esc(NM[pt()])}:</b> ${esc((REACT.find(x=>x[0]===r)||[])[1])}</p>`:''}${hist(a)}</div>`}
   let body;
   if(!has(id,s))body=`<p class="empty">Not answered yet.</p>`;
-  else if(me&&!has(id,me)&&!reveal.has(id))body=`<p class="empty">${nm} has answered. Write yours first, then it shows here. <button class="link" data-reveal="${esc(id)}">Show anyway</button></p>`;
+  else if(me&&!has(id,me)&&!reveal.has(id))body=`<p class="empty">${nm} has answered. Write yours first to see it. <button class="link" data-reveal="${esc(id)}">Show anyway</button></p>`;
   else{const r=me?(S.react[id+'__'+me]||{}).r:'';body=`<div class="txt">${esc(a.text)}</div>${me?`<div class="reacts" role="group" aria-label="React">${REACT.map(([k,l])=>`<button class="${r===k?'on':''}" data-react="${esc(id)}" data-r="${k}" aria-pressed="${r===k}">${l}</button>`).join('')}</div>`:''}${hist(a)}`}
   return `<div class="ans theirs ${s}"><div class="lab"><b class="name ${s}">${nm}'s answer</b><span>${has(id,s)?esc(ago(a.at)):''}</span></div>${body}</div>`}).join('')}</div>`}
 function ctxBlock(it){const keys=it.ctx||CTX[it.id]||CATCTX[it.cat];if(!keys)return '';
- const col=s=>{const a=bgOf(s);if(!a)return `<dd>${s===me?'<a href="#quiz">Take the quiz</a>':'Not shared yet'}</dd>`;const l=keys.filter(k=>a[k]&&a[k]!=='na').map(k=>`${esc(SHORT[k])}: <b>${esc(optLabel(k,a[k]))}</b>`);return `<dd>${l.length?l.join('<br>'):'Nothing related'}</dd>`};
+ const col=s=>{const a=bgOf(s);if(!a)return `<dd>${s===me?'<a href="#quiz">Take the quiz</a>':'Not shared yet'}</dd>`;const l=keys.filter(k=>a[k]&&a[k]!=='na').map(k=>`${esc(SHORT[k])}: <b>${esc(optLabel(k,a[k]))}</b>`);return `<dd>${l.length?l.join('<br>'):'Nothing on this'}</dd>`};
  if(!bgOf('his')&&!bgOf('hers'))return '';
  return `<details class="ctx"><summary>How we each grew up with this</summary><dl><dt class="his">${NM.his}</dt><dt class="hers">${NM.hers}</dt>${col('his')}${col('hers')}</dl></details>`}
 function talk(it){const st=S.status[it.id]||{};
@@ -364,27 +368,27 @@ function totals(){const all=convo().flatMap(x=>items(x.m)),p=pt();return {n:all.
 const pc=(a,b)=>b?Math.round(a/b*100):0;
 const rw=(href,t,sub)=>`<a class="rw" href="${href}"><div><b>${t}</b><span class="sm">${sub}</span></div><span class="chev"></span></a>`;
 
-function pick(){return `<section class="pick"><h2>Who's using this phone?</h2><p class="lead">Each of us writes on our own phone. Pick yourself once.</p>
+function pick(){return `${themeBtn()}<section class="pick"><h2>Who's using this phone?</h2><p class="lead">Each of us uses our own phone. You only choose once.</p>
  <div class="who2"><button class="his" data-pick="his">${SHOW.his}</button><button class="hers" data-pick="hers">${SHOW.hers}</button></div></section>`}
 function home(){const t=totals(),nx=nextUp(),p=pt(),b=myBg(),ti=MODS.indexOf(TRACK);
  const d=TRACK.items.filter(x=>(S.tracker[x.id]||{}).done).length,w=['his','hers'].filter(s=>String((S.profile[s]||{}).text||'').trim()).length;
- const quizCard=!b.done&&!b.later?`<section class="nexthero"><p class="sm">About 4 minutes</p><h2>Start with how you grew up</h2><p class="sm" style="font-size:16px">A few taps about family, money, conflict and faith. It shapes the questions you'll see.</p><a class="primary" href="#quiz">Start</a></section>`:'';
+ const quizCard=!b.done&&!b.later?`<section class="nexthero"><p class="sm">About 4 minutes</p><h2>Start with how you grew up</h2><p class="sm" style="font-size:16px">A few quick taps about family, money, conflict and faith. It shapes the questions you'll see.</p><a class="primary" href="#quiz">Start</a></section>`:'';
  return `${quizCard||`<section class="nexthero"><div class="progline"><span>Talked through together</span><span>${t.both} of ${t.n}</span></div><div class="bar"><i style="width:${pc(t.both,t.n)}%"></i></div>
  ${nx?`<p class="sm" style="margin-top:22px">Up next · ${esc(MODS[nx.i].t)}</p><h2>${esc(nx.it.t)}</h2>${nx.it.p?`<p class="sm" style="font-size:16px">${esc(nx.it.p[0])}</p>`:''}<a class="primary" href="#m${nx.i}/${esc(nx.it.id)}">Continue</a>`:`<h2 style="margin-top:18px">You're all caught up</h2><a class="primary" href="#share">Send your answers to ${esc(NM[p])}</a>`}</section>`}
  <h3 class="sec">Conversations</h3><div>${convo().map(({m,i})=>{const its=items(m),n=its.length;
-   if(m.gen&&!n)return rw(`#m${i}`,esc(m.t),b.done?`Opens once a background is shared`:'Unlocks after the quiz');
+   if(m.gen&&!n)return rw(`#m${i}`,esc(m.t),b.done?`Opens once one of you shares a background`:'Unlocks after the quiz');
    return rw(`#m${i}`,esc(m.t),`You ${its.filter(x=>has(x.id,me)).length} of ${n} · ${esc(NM[p])} ${its.filter(x=>has(x.id,p)).length} of ${n}`)}).join('')}</div>
- <h3 class="sec">Also</h3><div>${rw('#where',"His &amp; Hers: where we're at",`${w} of 2 written`)}${rw('#quiz','How I grew up',b.done?(b.shared?`Shared with ${esc(NM[p])}`:'Private to you'):Object.keys(b.a).length?`Not finished · ${steps(b.a).filter(q=>b.a[q.k]==null).length} left`:'About 4 minutes · not started')}${rw('#m'+ti,esc(TRACK.t),`${d} of ${TRACK.items.length} done`)}</div>
+ <h3 class="sec">Also</h3><div>${rw('#where',"His &amp; Hers: where we're at",`${w} of 2 written`)}${rw('#quiz','How I grew up',b.done?(b.shared?`Shared with ${esc(NM[p])}`:'Private to you'):Object.keys(b.a).length?`Not finished · ${steps(b.a).filter(q=>b.a[q.k]==null).length} left`:'About 4 minutes · Not started')}${rw('#m'+ti,esc(TRACK.t),`${d} of ${TRACK.items.length} done`)}</div>
  <p class="sm sync">${S.got[p]?`Got ${esc(NM[p])}'s answers ${esc(ago(S.got[p]))}`:`No answers from ${esc(NM[p])} yet`} · <a href="#share">Send &amp; receive</a></p>`}
 
 function quiz(){const b=myBg(),a=b.a,st=steps(a),me2=me==='his'?'--his':'--hersfill';
  const wrap=h=>`<div style="--me:var(${me2})">${h}</div>`;
  if(qpos<0)return wrap(`<a class="back" href="#">← Home</a><section style="padding-top:8vh"><p class="sm">About 4 minutes · mostly one tap each</p><h2 style="margin:8px 0 10px">How you grew up</h2>
-  <p class="lead" style="font-size:17px">Family, money, conflict and faith. It helps explain why we each answer the way we do, and adds topics made for us.</p><p class="sm">Skip anything. You choose at the end whether ${esc(NM[pt()])} sees it.</p>
+  <p class="lead" style="font-size:17px">Quick questions about family, money, conflict and faith. Your answers help explain why we each see things the way we do, and they unlock topics made for the two of you.</p><p class="sm">Skip anything you like. At the end, you decide whether ${esc(NM[pt()])} sees it.</p>
   <button class="primary ${me==='hers'?'hers':''}" data-qgo="${Math.max(0,st.findIndex(q=>a[q.k]==null))}">${Object.keys(a).length?'Pick up where I left off':'Start'}</button><p style="text-align:center;margin-top:10px"><button class="link" data-qlater>Do this later</button></p></section>`);
  if(qpos>=st.length){const rows=st.filter(q=>a[q.k]).map(q=>`<dt>${esc(SHORT[q.k])}</dt><dd>${esc(optLabel(q.k,a[q.k]))}</dd>`).join('');
-  return wrap(`<section style="padding-top:4vh"><p class="sm">All done</p><h2 style="margin:6px 0 4px">Thanks, ${esc(NM[me])}</h2><dl class="recap">${rows||'<dd>You skipped everything. That’s okay.</dd>'}</dl>
-  <p class="q2" style="margin-top:28px">Share this with ${esc(NM[pt()])}?</p><div class="opts" style="margin-top:0"><button class="opt${b.shared===true?' on':''}" data-qshare="1">Share it. It goes in my next link.</button><button class="opt${b.shared===false?' on':''}" data-qshare="0">Keep it to myself for now</button></div>
+  return wrap(`<section style="padding-top:4vh"><p class="sm">All done</p><h2 style="margin:6px 0 4px">Thanks, ${esc(NM[me])}</h2><dl class="recap">${rows||"<dd>You skipped everything. That's okay.</dd>"}</dl>
+  <p class="q2" style="margin-top:28px">Share this with ${esc(NM[pt()])}?</p><div class="opts" style="margin-top:0"><button class="opt${b.shared===true?' on':''}" data-qshare="1">Yes, share it with ${esc(NM[pt()])}</button><button class="opt${b.shared===false?' on':''}" data-qshare="0">No, keep it private for now</button></div>
   <button class="primary ${me==='hers'?'hers':''}" data-qdone>Go to our conversations</button><p style="text-align:center"><button class="link" data-qgo="0">Change an answer</button></p></section>`)}
  const q=st[qpos],v=a[q.k];
  return wrap(`<div class="qbar"><button data-qback aria-label="Back">← Back</button><div class="bar ${me==='hers'?'hers':''}"><i style="width:${pc(qpos,st.length)}%"></i></div><button data-qskip>Skip</button></div>
@@ -397,7 +401,7 @@ function trackView(i){const m=MODS[i];return `<a class="back" href="#">← Home<
 function addForm(m){return `<details><summary>Add your own question</summary><div class="row" style="margin-top:8px"><input id="nq" placeholder="Your question" maxlength="300">${m.cats?`<select id="nqc">${Object.keys(m.cats).map(c=>`<option>${esc(c)}</option>`).join('')}</select>`:''}<button data-addq="${m.id}">Add</button></div></details>`}
 function mod(i){const m=MODS[i];if(m.track)return trackView(i);
  const its=items(m),mt=/^#m\d+\/(.+)$/.exec(location.hash),id=mt?decodeURIComponent(mt[1]):null;
- if(!its.length)return `<a class="back" href="#">← Home</a><h2>${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p>${myBg().done?`<p>These topics appear once one of you shares your background.</p>`:`<p>Take the 4-minute quiz about how you grew up, and topics made for the two of you appear here.</p><a class="primary" href="#quiz">Start the quiz</a>`}`;
+ if(!its.length)return `<a class="back" href="#">← Home</a><h2>${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p>${myBg().done?`<p>These topics appear once one of you shares a background.</p>`:`<p>Take the four-minute quiz about how you grew up, and topics made for the two of you will appear here.</p><a class="primary" href="#quiz">Start the quiz</a>`}`;
  let k=its.findIndex(x=>x.id===id);if(k<0){k=me?its.findIndex(x=>!has(x.id,me)):0;if(k<0)k=0}
  const it=its[k],h=x=>`#m${i}/${encodeURIComponent(x.id)}`,nm=MODS[i+1]&&!MODS[i+1].track?i+1:null;
  return `<div class="focus"><a class="back" href="#">← Home</a>
@@ -411,24 +415,28 @@ function mod(i){const m=MODS[i];if(m.track)return trackView(i);
 function where(){
   const box=s=>{const t=(S.profile[s]||{}).text||'',lbl=s==='ours'?'Ours, both of us':NM[s],editable=s==='ours'?!!me:s===me;
     return `<div class="side ${s}"><div class="lbl">${lbl}${s===me?' (you)':''}</div>${editable?`<textarea data-prof="${s}" style="min-height:200px" placeholder="How I'm feeling about engagement right now…">${esc(t)}</textarea>`:(t?`<div class="said">${esc(t)}</div>`:`<p class="empty">Not written yet.</p>`)}</div>`};
-  return `<a class="back" href="#">← Home</a><h2>Where we're at</h2><p class="lead">Each of us writes our own statement. Only you can edit yours.</p>${box(me||'his')}${box(me?pt():'hers')}${box('ours')}`}
+  return `<a class="back" href="#">← Home</a><h2>Where we're at</h2><p class="lead">Each of us writes our own statement, and only you can edit yours.</p>${box(me||'his')}${box(me?pt():'hers')}${box('ours')}`}
 function parking(){
   const ps=Object.entries(S.parking).filter(([,v])=>alive(v)).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
   return `<h2 style="margin-top:14px">Parking lot</h2><p class="lead">Things that came up mid-conversation, saved for later.</p><div class="row"><input id="np" placeholder="Something to come back to" maxlength="300"><button data-addp>Add</button></div>
   ${ps.length?ps.map(([id,p])=>`<div class="check${p.done?' done':''}"><input type="checkbox" data-pk="${esc(id)}"${p.done?' checked':''} aria-label="Done"><span style="flex:1">${esc(p.t)}</span><button class="link" data-delp="${esc(id)}">Remove</button></div>`).join(''):'<p class="empty" style="margin-top:16px">Nothing parked yet.</p>'}`}
 function journal(){
   const js=Object.entries(S.journal).filter(([,v])=>v).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
-  return `<h2 style="margin-top:14px">My private journal</h2><p class="lead">Stays on this phone. Never included when you send your answers.</p><textarea id="nj" placeholder="What's on your heart…"></textarea><button class="primary" data-addj>Save entry</button>
+  return `<h2 style="margin-top:14px">My private journal</h2><p class="lead">This stays on this phone. It's never included when you send your answers.</p><textarea id="nj" placeholder="What's on your heart…"></textarea><button class="primary" data-addj>Save entry</button>
   ${js.map(([id,j])=>`<div class="card"><div class="sm" style="display:flex;justify-content:space-between"><span>${esc(ago(j.at))}</span><button class="link" data-delj="${esc(id)}">Delete</button></div><div class="said">${esc(j.text)}</div></div>`).join('')}`}
 function share(){const p=pt(),b=myBg();
-  return `<h2 style="margin-top:14px">Send &amp; receive</h2><p class="lead">Everything lives on this phone. To share, send a link with your answers packed inside.</p>
+  return `<h2 style="margin-top:14px">Send &amp; receive</h2><p class="lead">Everything lives on this phone. To share, you send a link with your answers packed inside it.</p>
   <button class="primary ${me==='hers'?'hers':''}" data-send>Send my answers to ${esc(NM[p])}</button>
-  <p class="sm" style="margin-top:8px">Includes your answers, reactions, statement and our shared notes${b.done&&b.shared?', plus your background':''}. Your journal${b.done&&!b.shared?' and background stay':' stays'} here.</p>
-  <h3 class="sec">Add ${esc(NM[p])}'s answers</h3><p class="sm">Copy the link they sent you (press and hold, then Copy Link), then tap Paste.</p>
-  <div class="row" style="margin-top:12px"><button data-clip>Paste from clipboard</button></div>
-  <textarea id="paste" placeholder="Or paste the link here" style="min-height:70px;margin-top:12px"></textarea><div class="row" style="margin-top:8px"><button data-paste>Add answers</button></div>
+  <p class="sm" style="margin-top:8px">This includes your answers, reactions, statement and our shared notes${b.done&&b.shared?', plus your background':''}. Your journal${b.done&&!b.shared?' and background stay':' stays'} here.</p>
+  <h3 class="sec">Add ${esc(NM[p])}'s answers</h3><p class="sm">Press and hold the link ${esc(NM[p])} sent, tap Copy Link, then come back here.</p>
+  <div class="row" style="margin-top:12px"><button data-clip>Paste the link</button></div>
+  <textarea id="paste" placeholder="Or paste it here" style="min-height:70px;margin-top:12px"></textarea><div class="row" style="margin-top:8px"><button data-paste>Add answers</button></div>
   <p class="sm">${S.got[p]?`Last added ${esc(ago(S.got[p]))}.`:'Nothing added yet.'}</p>
-  <h3 class="sec">Back up this phone</h3><p class="sm">Send yourself the same link and keep it. Opening it later restores your answers.</p>`}
+  <h3 class="sec">Back up this phone</h3><p class="sm">Send the same link to yourself and keep it. Opening it later restores your answers.</p>`}
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
+const themeBtn=()=>`<button class="themebtn" data-themetoggle aria-label="${isDark()?'Switch to light mode':'Switch to dark mode'}" title="${isDark()?'Light mode':'Dark mode'}"><svg viewBox="0 0 24 24" aria-hidden="true">${isDark()?SUN:MOON}</svg></button>`;
+function paintTheme(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=isDark()?'#121319':'#24489a'}
 const ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',parking:'<path d="M6 3h12v18l-6-4-6 4z"/>',share:'<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>',journal:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'};
 function draw(){
   view=(location.hash||'').slice(1);if(view.startsWith('import='))view='';
@@ -436,7 +444,7 @@ function draw(){
   if(base==='quiz'&&lastView!=='quiz'){const b=myBg();qpos=-1;if(b.done)qpos=steps(b.a).length}
   lastView=base;
   document.body.classList.toggle('bare',!me||view==='quiz');
-  $('#top').innerHTML=`<div class="top"><a class="brand" href="#">Kiefer &amp; Ashley</a>${me?`<span class="whos"><b class="name ${me}">${SHOW[me]}</b><button class="link" data-switch>Switch</button></span>`:''}</div>`;
+  $('#top').innerHTML=`<div class="top"><a class="brand" href="#">Kiefer &amp; Ashley</a><span class="whos">${me?`<b class="name ${me}">${SHOW[me]}</b><button class="link" data-switch>Switch</button>`:''}${themeBtn()}</span></div>`;
   const tab=['parking','share','journal'].includes(view)?view:'';
   $('#nav').innerHTML=[['','Home','home'],['parking','Parking lot','parking'],['share','Send','share'],['journal','Journal','journal']].map(([h,l,ic])=>`<a href="#${h}" class="${tab===h?'on':''}"${tab===h?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg>${l}</a>`).join('');
   $('#app').innerHTML=!me?pick():view==='quiz'?quiz():view==='where'?where():mi&&MODS[+mi[1]]?mod(+mi[1]):view==='parking'?parking():view==='journal'?journal():view==='share'?share():home();
@@ -452,6 +460,7 @@ const go=h=>{if(location.hash===h)draw();else location.hash=h};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.pick){me=S.me=d.pick;persist();if(pendingCode){const c=pendingCode;pendingCode=null;draw();openCode(c)}else if(!myBg().done&&!myBg().later)go('#quiz');else draw()}
+  else if('themetoggle' in d){const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('oc-theme',t)}catch(e){}paintTheme();draw()}
   else if('switch' in d){me=S.me=null;persist();draw()}
   else if(d.reveal){reveal.add(d.reveal);draw()}
   else if(d.st){const cur=(S.status[d.stId]||{}).s;saveStatus(d.stId,{s:cur===d.st?'':d.st});draw()}
@@ -461,9 +470,9 @@ document.addEventListener('click',e=>{
   else if(d.qtext){const v=$('#qt').value.trim(),a={...myBg().a};if(v)a[d.qtext]=v;else delete a[d.qtext];saveBg({a});qpos=steps(a).findIndex(q=>q.k===d.qtext)+1;draw();scrollTo(0,0)}
   else if('qback' in d){qpos=Math.max(-1,qpos-1);draw()}
   else if('qskip' in d){qpos++;draw();scrollTo(0,0)}
-  else if('qlater' in d){saveBg({later:Date.now()});go('#');toast(Object.keys(myBg().a).length?'Saved. Pick it up from Home anytime.':'No problem. It’s on Home when you’re ready.')}
+  else if('qlater' in d){saveBg({later:Date.now()});go('#');toast(Object.keys(myBg().a).length?'Saved. You can pick it up from Home anytime.':"No problem. It will be on Home when you're ready.")}
   else if(d.qshare){saveBg({shared:d.qshare==='1'});draw()}
-  else if('qdone' in d){saveBg({done:myBg().done||Date.now(),shared:myBg().shared===true});go('#');toast(myBg().shared?`Saved. It goes to ${NM[pt()]} in your next link.`:'Saved on this phone.')}
+  else if('qdone' in d){saveBg({done:myBg().done||Date.now(),shared:myBg().shared===true});go('#');toast(myBg().shared?`Saved. It will go to ${NM[pt()]} with your next link.`:'Saved on this phone.')}
   else if(d.copy){const t=summary(+d.copy);navigator.clipboard.writeText(t).then(()=>toast('Summary copied'),()=>copyBox('Copy this summary',t))}
   else if(d.addq){const v=$('#nq').value.trim();if(!v)return;const c=$('#nqc'),id=uid('c');put('custom',id,{mod:d.addq,cat:c?c.value:null,t:v,by:me,at:Date.now()});go('#m'+MODS.findIndex(m=>m.id===d.addq)+'/'+id);toast('Question added')}
   else if(d.delq){del('custom',d.delq);go('#m'+(/^#m(\d+)/.exec(location.hash)||[0,0])[1])}
@@ -472,7 +481,7 @@ document.addEventListener('click',e=>{
   else if('addj' in d){const v=$('#nj').value.trim();if(!v)return;put('journal',uid('j'),{text:v,at:Date.now()});draw();toast('Saved on this phone')}
   else if(d.delj){del('journal',d.delj);draw()}
   else if('send' in d)sendMine();
-  else if('clip' in d){Promise.resolve().then(()=>navigator.clipboard.readText()).then(v=>{const i=(v||'').indexOf('#import=');if(i<0){toast("No answers link on the clipboard. Copy the link first.");return}openCode(v.slice(i+8))},()=>toast('Paste it in the box below instead.'))}
+  else if('clip' in d){Promise.resolve().then(()=>navigator.clipboard.readText()).then(v=>{const i=(v||'').indexOf('#import=');if(i<0){toast("There's no answers link on your clipboard. Copy the link first.");return}openCode(v.slice(i+8))},()=>toast('Paste it into the box below instead.'))}
   else if('paste' in d){const v=$('#paste').value;const i=v.indexOf('#import=');openCode(i>=0?v.slice(i+8):v)}
   else if('doimport' in d){if(pending){const n=merge(pending);pending=null;b.closest('.modal').remove();stripHash();draw();toast(n?`Added ${n} update${n===1?'':'s'}`:'Already up to date')}}
 });
@@ -498,11 +507,13 @@ app.addEventListener('focusout',e=>{
 });
 function route(){
   const h=location.hash||'';
-  if(h.startsWith('#import=')){const c=h.slice(8);if(!me){pendingCode=c;draw();toast('Pick who you are, then the answers will be added.');return}openCode(c)}
+  if(h.startsWith('#import=')){const c=h.slice(8);if(!me){pendingCode=c;draw();toast('Choose who you are, and then the answers will be added.');return}openCode(c)}
   draw();
 }
 addEventListener('hashchange',()=>{route();if(!location.hash.startsWith('#import='))scrollTo(0,0)});
 addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue)||S;me=S.me}catch(x){}draw()}});
+paintTheme();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!document.documentElement.dataset.theme){paintTheme();draw()}})}catch(e){}
 route();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }

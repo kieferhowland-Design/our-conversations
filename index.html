@@ -368,20 +368,20 @@ function pick(){return `<section class="pick"><h2>Who's using this phone?</h2><p
  <div class="who2"><button class="his" data-pick="his">${SHOW.his}</button><button class="hers" data-pick="hers">${SHOW.hers}</button></div></section>`}
 function home(){const t=totals(),nx=nextUp(),p=pt(),b=myBg(),ti=MODS.indexOf(TRACK);
  const d=TRACK.items.filter(x=>(S.tracker[x.id]||{}).done).length,w=['his','hers'].filter(s=>String((S.profile[s]||{}).text||'').trim()).length;
- const quizCard=!b.done?`<section class="nexthero"><p class="sm">About 4 minutes</p><h2>Start with how you grew up</h2><p class="sm" style="font-size:16px">A few taps about family, money, conflict and faith. It shapes the questions you'll see.</p><a class="primary" href="#quiz">Start</a></section>`:'';
+ const quizCard=!b.done&&!b.later?`<section class="nexthero"><p class="sm">About 4 minutes</p><h2>Start with how you grew up</h2><p class="sm" style="font-size:16px">A few taps about family, money, conflict and faith. It shapes the questions you'll see.</p><a class="primary" href="#quiz">Start</a></section>`:'';
  return `${quizCard||`<section class="nexthero"><div class="progline"><span>Talked through together</span><span>${t.both} of ${t.n}</span></div><div class="bar"><i style="width:${pc(t.both,t.n)}%"></i></div>
  ${nx?`<p class="sm" style="margin-top:22px">Up next · ${esc(MODS[nx.i].t)}</p><h2>${esc(nx.it.t)}</h2>${nx.it.p?`<p class="sm" style="font-size:16px">${esc(nx.it.p[0])}</p>`:''}<a class="primary" href="#m${nx.i}/${esc(nx.it.id)}">Continue</a>`:`<h2 style="margin-top:18px">You're all caught up</h2><a class="primary" href="#share">Send your answers to ${esc(NM[p])}</a>`}</section>`}
  <h3 class="sec">Conversations</h3><div>${convo().map(({m,i})=>{const its=items(m),n=its.length;
    if(m.gen&&!n)return rw(`#m${i}`,esc(m.t),b.done?`Opens once a background is shared`:'Unlocks after the quiz');
    return rw(`#m${i}`,esc(m.t),`You ${its.filter(x=>has(x.id,me)).length} of ${n} · ${esc(NM[p])} ${its.filter(x=>has(x.id,p)).length} of ${n}`)}).join('')}</div>
- <h3 class="sec">Also</h3><div>${rw('#where',"His &amp; Hers: where we're at",`${w} of 2 written`)}${rw('#quiz','How I grew up',b.done?(b.shared?`Shared with ${esc(NM[p])}`:'Private to you'):'Not started')}${rw('#m'+ti,esc(TRACK.t),`${d} of ${TRACK.items.length} done`)}</div>
+ <h3 class="sec">Also</h3><div>${rw('#where',"His &amp; Hers: where we're at",`${w} of 2 written`)}${rw('#quiz','How I grew up',b.done?(b.shared?`Shared with ${esc(NM[p])}`:'Private to you'):Object.keys(b.a).length?`Not finished · ${steps(b.a).filter(q=>b.a[q.k]==null).length} left`:'About 4 minutes · not started')}${rw('#m'+ti,esc(TRACK.t),`${d} of ${TRACK.items.length} done`)}</div>
  <p class="sm sync">${S.got[p]?`Got ${esc(NM[p])}'s answers ${esc(ago(S.got[p]))}`:`No answers from ${esc(NM[p])} yet`} · <a href="#share">Send &amp; receive</a></p>`}
 
 function quiz(){const b=myBg(),a=b.a,st=steps(a),me2=me==='his'?'--his':'--hersfill';
  const wrap=h=>`<div style="--me:var(${me2})">${h}</div>`;
  if(qpos<0)return wrap(`<a class="back" href="#">← Home</a><section style="padding-top:8vh"><p class="sm">About 4 minutes · mostly one tap each</p><h2 style="margin:8px 0 10px">How you grew up</h2>
   <p class="lead" style="font-size:17px">Family, money, conflict and faith. It helps explain why we each answer the way we do, and adds topics made for us.</p><p class="sm">Skip anything. You choose at the end whether ${esc(NM[pt()])} sees it.</p>
-  <button class="primary ${me==='hers'?'hers':''}" data-qgo="${Math.max(0,st.findIndex(q=>a[q.k]==null))}">${Object.keys(a).length?'Pick up where I left off':'Start'}</button></section>`);
+  <button class="primary ${me==='hers'?'hers':''}" data-qgo="${Math.max(0,st.findIndex(q=>a[q.k]==null))}">${Object.keys(a).length?'Pick up where I left off':'Start'}</button><p style="text-align:center;margin-top:10px"><button class="link" data-qlater>Do this later</button></p></section>`);
  if(qpos>=st.length){const rows=st.filter(q=>a[q.k]).map(q=>`<dt>${esc(SHORT[q.k])}</dt><dd>${esc(optLabel(q.k,a[q.k]))}</dd>`).join('');
   return wrap(`<section style="padding-top:4vh"><p class="sm">All done</p><h2 style="margin:6px 0 4px">Thanks, ${esc(NM[me])}</h2><dl class="recap">${rows||'<dd>You skipped everything. That’s okay.</dd>'}</dl>
   <p class="q2" style="margin-top:28px">Share this with ${esc(NM[pt()])}?</p><div class="opts" style="margin-top:0"><button class="opt${b.shared===true?' on':''}" data-qshare="1">Share it. It goes in my next link.</button><button class="opt${b.shared===false?' on':''}" data-qshare="0">Keep it to myself for now</button></div>
@@ -390,7 +390,8 @@ function quiz(){const b=myBg(),a=b.a,st=steps(a),me2=me==='his'?'--his':'--hersf
  return wrap(`<div class="qbar"><button data-qback aria-label="Back">← Back</button><div class="bar ${me==='hers'?'hers':''}"><i style="width:${pc(qpos,st.length)}%"></i></div><button data-qskip>Skip</button></div>
  <p class="sm qsec">${esc(q.s)} · ${qpos+1} of ${st.length}</p><h2 style="margin-top:6px">${esc(qText(q,a))}</h2>
  ${q.text?`<textarea id="qt" style="margin-top:22px;min-height:120px" placeholder="${esc(q.text)}">${esc(v||'')}</textarea><button class="primary ${me==='hers'?'hers':''}" data-qtext="${q.k}">Next</button>`
- :`<div class="opts">${q.o.map(([k,l])=>`<button class="opt${v===k?' on':''}" data-qk="${q.k}" data-qa="${k}">${esc(l)}</button>`).join('')}</div>`}`)}
+ :`<div class="opts">${q.o.map(([k,l])=>`<button class="opt${v===k?' on':''}" data-qk="${q.k}" data-qa="${k}">${esc(l)}</button>`).join('')}</div>`}
+ <p style="text-align:center;margin-top:22px"><button class="link" data-qlater>Finish later</button></p>`)}
 
 function trackView(i){const m=MODS[i];return `<a class="back" href="#">← Home</a><h2>${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p>${m.items.map(it=>{const d=!!(S.tracker[it.id]||{}).done;return `<label class="check${d?' done':''}"><input type="checkbox" data-trk="${it.id}"${d?' checked':''}><span>${esc(it.t)}</span></label>`}).join('')}`}
 function addForm(m){return `<details><summary>Add your own question</summary><div class="row" style="margin-top:8px"><input id="nq" placeholder="Your question" maxlength="300">${m.cats?`<select id="nqc">${Object.keys(m.cats).map(c=>`<option>${esc(c)}</option>`).join('')}</select>`:''}<button data-addq="${m.id}">Add</button></div></details>`}
@@ -450,7 +451,7 @@ const go=h=>{if(location.hash===h)draw();else location.hash=h};
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.pick){me=S.me=d.pick;persist();if(pendingCode){const c=pendingCode;pendingCode=null;draw();openCode(c)}else if(!myBg().done)go('#quiz');else draw()}
+  if(d.pick){me=S.me=d.pick;persist();if(pendingCode){const c=pendingCode;pendingCode=null;draw();openCode(c)}else if(!myBg().done&&!myBg().later)go('#quiz');else draw()}
   else if('switch' in d){me=S.me=null;persist();draw()}
   else if(d.reveal){reveal.add(d.reveal);draw()}
   else if(d.st){const cur=(S.status[d.stId]||{}).s;saveStatus(d.stId,{s:cur===d.st?'':d.st});draw()}
@@ -460,6 +461,7 @@ document.addEventListener('click',e=>{
   else if(d.qtext){const v=$('#qt').value.trim(),a={...myBg().a};if(v)a[d.qtext]=v;else delete a[d.qtext];saveBg({a});qpos=steps(a).findIndex(q=>q.k===d.qtext)+1;draw();scrollTo(0,0)}
   else if('qback' in d){qpos=Math.max(-1,qpos-1);draw()}
   else if('qskip' in d){qpos++;draw();scrollTo(0,0)}
+  else if('qlater' in d){saveBg({later:Date.now()});go('#');toast(Object.keys(myBg().a).length?'Saved. Pick it up from Home anytime.':'No problem. It’s on Home when you’re ready.')}
   else if(d.qshare){saveBg({shared:d.qshare==='1'});draw()}
   else if('qdone' in d){saveBg({done:myBg().done||Date.now(),shared:myBg().shared===true});go('#');toast(myBg().shared?`Saved. It goes to ${NM[pt()]} in your next link.`:'Saved on this phone.')}
   else if(d.copy){const t=summary(+d.copy);navigator.clipboard.writeText(t).then(()=>toast('Summary copied'),()=>copyBox('Copy this summary',t))}

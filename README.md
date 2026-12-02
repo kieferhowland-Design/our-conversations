@@ -22,7 +22,7 @@ Plus the His & Hers "where we're at" page, a parking lot, ground rules, and a co
 
 ## How I grew up
 
-After picking who you are, a short quiz (about 4 minutes, mostly one tap per question) asks about family, money, conflict and faith. It branches: two parents leads to questions about their marriage and each parent; one parent leads to what happened and how present the other parent was. At the end you choose whether to share it.
+After picking who you are, a short quiz (about 4 minutes, mostly one tap per question) asks about family, money, conflict and faith. It branches: two parents leads to questions about their marriage and each parent; one parent leads to what happened and how present the other parent was. At the end you choose whether to share it. "Do this later" (on the intro) and "Finish later" (on every question) save your place; Home then shows how many questions are left instead of the big quiz card.
 
 - **Where We Come From** is built from the backgrounds: topics like money, conflict and love always appear; "When families come apart" or "Old hurts we carry" appear only when they apply.
 - Related topics elsewhere (money, conflict, family, faith, love) show a folded **How we each grew up with this** panel.

@@ -298,7 +298,7 @@ function share(){
   if(!me)return `<h2>Send &amp; receive</h2><p class="lead">Pick who you are at the top first.</p>`;
   return `<h2>Send &amp; receive</h2><p class="lead">Your answers live on this phone. Nothing is uploaded anywhere. To share, send a link: everything is packed inside it.</p>
   <div class="card"><h3>Send my answers to ${esc(NM[pt])}</h3><p class="sub">Includes your answers, your statement, and our shared notes and lists. Your journal stays here.</p><div class="row" style="margin-top:12px"><button class="${me}" data-send>Send my answers</button></div></div>
-  <div class="card"><h3>Add ${esc(NM[pt])}'s answers</h3><p class="sub">Tap the link they sent. If it opens in the wrong app or browser, paste it here instead.</p><textarea id="paste" placeholder="Paste the link here" style="min-height:70px;margin-top:10px"></textarea><div class="row" style="margin-top:8px"><button data-paste>Add answers</button></div>
+  <div class="card"><h3>Add answers from a link</h3><p class="sub">Copy the link (press and hold it, then Copy Link), then tap the button.</p><div class="row" style="margin-top:12px"><button class="his" data-clip>Paste from clipboard</button></div><p class="sub" style="font-size:14px">Or paste it in the box:</p><textarea id="paste" placeholder="Paste the link here" style="min-height:70px;margin-top:10px"></textarea><div class="row" style="margin-top:8px"><button data-paste>Add answers</button></div>
   <p class="sub" style="font-size:14px">${S.got[pt]?`Last added ${esc(ago(S.got[pt]))}.`:'Nothing added yet.'}</p></div>
   <div class="card"><h3>Back up this phone</h3><p class="sub">Send yourself the same link (email or notes) and keep it. Opening it later restores your answers.</p></div>`;
 }
@@ -336,6 +336,7 @@ document.addEventListener('click',e=>{
   else if('addj' in d){const v=$('#nj').value.trim();if(!v)return;put('journal',uid('j'),{text:v,at:Date.now()});draw();toast('Saved on this phone')}
   else if(d.delj){del('journal',d.delj);draw()}
   else if('send' in d)sendMine();
+  else if('clip' in d){Promise.resolve().then(()=>navigator.clipboard.readText()).then(v=>{const i=(v||'').indexOf('#import=');if(i<0){toast("No answers link on the clipboard. Copy the link first.");return}openCode(v.slice(i+8))},()=>toast('Paste it in the box below instead.'))}
   else if('paste' in d){const v=$('#paste').value;const i=v.indexOf('#import=');openCode(i>=0?v.slice(i+8):v)}
   else if('doimport' in d){if(pending){const n=merge(pending);pending=null;b.closest('.modal').remove();stripHash();draw();toast(n?`Added ${n} update${n===1?'':'s'}`:'Already up to date')}}
 });

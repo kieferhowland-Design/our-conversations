@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our Conversations</title>
 <meta name="description" content="A private notebook for Kiefer and Ashley's conversations before engagement.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -31,16 +31,62 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.1;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px;font-weight:500;line-height:1.25}
 .wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
-header{padding:28px 0 14px}
+header{padding:0}
 .ribbon{height:8px;display:flex}.ribbon i{flex:1}.ribbon i:first-child{background:var(--his)}.ribbon i:last-child{background:var(--hersfill)}
 .sub{color:var(--soft);margin:8px 0 0}
 .who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;padding:12px 14px;background:var(--tint);border-radius:12px}
 .who b{font-weight:600}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
-.scroll a{flex:none;padding:9px 12px;border-radius:999px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;min-height:40px;display:flex;align-items:center}
-.scroll a.on{background:var(--ink);color:var(--bg)}
-main{padding:24px 0 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 4px}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:19px;color:var(--ink);text-decoration:none}
+.whos{font-size:13px;color:var(--soft)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;font-size:12px;font-weight:500;color:var(--soft);text-decoration:none}
+.tabs a.on{color:var(--his)}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{padding:12px 0 120px}
+.back{display:inline-flex;align-items:center;min-height:40px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.topic{margin-top:10px}
+.topic>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:64px}
+.topic>summary::-webkit-details-marker{display:none}
+.topic h3{font-size:17px}
+.topic[open]>summary{border-bottom:1px solid var(--line)}
+.topic .body{padding:2px 16px 16px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:var(--soft);align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;display:inline-block;margin-right:5px}
+.dot.his{color:var(--his)}.dot.hers{color:var(--hersfill)}.dot.on{background:currentColor}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--ink)}
+.pill.aligned{color:var(--ok)}.pill.core{color:var(--warn)}
+.chev{margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .2s}
+.topic[open] .chev{transform:rotate(-135deg)}.chev.r{transform:rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+.together{margin-top:16px;padding:4px 14px 14px;border-radius:12px;background:var(--tint)}
+.together .kicker{margin-top:12px}
+.together ul{margin:0;padding-left:20px;font-size:15px}
+.together .chips{margin-top:0}
+.together .chip{background:var(--card)}.together .chip.on{background:var(--ink)}
+.next{display:block;text-decoration:none;color:inherit;border:0;background:var(--hisbg);border-radius:16px;padding:16px 18px;margin:8px 0 14px}
+.next .kicker{margin:0 0 4px;color:var(--his)}
+.next h3{font-size:20px}
+.next .sm{font-size:14px;color:var(--soft);margin-top:4px}
+.next .go{display:inline-flex;align-items:center;margin-top:12px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--his);color:var(--bg);font-weight:600;font-size:14px}
+.list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.mrow{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;color:inherit;min-height:64px}
+.mrow+.mrow{border-top:1px solid var(--line)}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:14px;font-weight:600}
+.num.done{background:var(--ok);color:var(--bg)}
+.mt{flex:1;display:grid;gap:3px}
+.mt b{font-weight:600}
+.sm{font-size:13px;color:var(--soft)}
+.duo{display:grid;gap:3px;margin-top:4px}.duo .bar{height:4px}
+.sync{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--soft);padding:2px 0 8px}
+.sync a{color:var(--his);font-weight:500}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.pager a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;font-size:14px}
+.pager a span{display:block;font-size:12px;color:var(--soft)}
+.pager a.nx{text-align:right;grid-column:2}
 .lead{font-size:17px;color:var(--soft);margin:10px 0 18px;max-width:64ch}
 button,.btn{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--his);outline-offset:2px}
@@ -72,23 +118,16 @@ details ul{margin:6px 0;padding-left:20px}
 .cat{margin:30px 0 4px;font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--soft)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>input,.row>select{flex:1 1 200px}
-.prog{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.prog .t{display:flex;justify-content:space-between;gap:10px;font-weight:600}
-.prog .t span{font-weight:400;color:var(--soft);font-size:14px;white-space:nowrap}
 .bar{height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 .bar.his i{background:var(--his)}.bar.hers i{background:var(--hersfill)}
-.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13px;color:var(--soft)}
-.totals{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.totals div{background:var(--tint);border-radius:12px;padding:10px 14px;font-size:14px}
-.totals b{display:block;font-family:Fraunces,serif;font-size:26px;font-weight:650}
 .check{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);min-height:44px}
 .check input{width:22px;height:22px;flex:none}
 .check.done span{text-decoration:line-through;color:var(--soft)}
-.rules{background:var(--tint);border-radius:12px;padding:4px 14px 10px}
+.rules{background:var(--tint);border-radius:12px;padding:4px 14px 10px;margin:14px 0 4px;width:100%}
 .note{padding:10px 14px;border-radius:10px;background:var(--hersbg);font-size:14px;margin-top:12px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:15;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.on{opacity:1}
 .modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:20}
 .modal>div{background:var(--card);border-radius:16px;padding:18px;width:min(640px,100%)}
@@ -97,9 +136,9 @@ details ul{margin:6px 0;padding-left:20px}
 </head>
 <body>
 <div class="ribbon"><i></i><i></i></div>
-<div class="wrap"><header><h1>Kiefer &amp; Ashley</h1><p class="sub">The conversations before the ring. Each of us writes our own side, on our own phone.</p><div id="who"></div></header></div>
-<nav><div class="wrap"><div class="scroll" id="nav"></div></div></nav>
+<div class="wrap"><header id="top"></header></div>
 <div class="wrap"><main id="app"><p class="empty">Opening your notebook…</p></main></div>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
 <div id="toast" role="status"></div>
 <script>
 
@@ -154,8 +193,8 @@ const COLS=['answers','status','profile','custom','parking','tracker'];
 const KEY='oc-v1';
 const blank=()=>({v:1,me:null,answers:{},status:{},profile:{},custom:{},parking:{},tracker:{},journal:{},got:{}});
 let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const b=blank();for(const k in b)if(s[k]==null)s[k]=b[k];return s}}catch(e){}return blank()})();
-let me=S.me,dirty=false,view='',pending=null;
-const reveal=new Set(),timers={};
+let me=S.me,dirty=false,view='',pending=null,filt='all',lastView=null;
+const reveal=new Set(),opened=new Set(),timers={};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const alive=v=>v&&!v.deleted;
@@ -239,64 +278,90 @@ function sideBox(id,s){
   return `<div class="${cls}"><div class="lbl"><span>${lbl}</span><span class="saved">${a.at&&has(id,s)?esc(ago(a.at)):''}</span></div>${body}</div>`;
 }
 function hist(a){const h=Array.isArray(a.hist)?a.hist:[];return h.length?`<details class="hist"><summary>Earlier versions (${h.length})</summary>${h.map(x=>`<p><b>${esc(ago(x.at))}</b><br>${esc(x.text)}</p>`).join('')}</details>`:''}
+const stLabel=k=>(ST.find(x=>x[0]===k)||[])[1]||'';
 function card(it){
   const st=S.status[it.id]||{};
-  return `<article class="card" id="i-${esc(it.id)}"><h3>${esc(it.t)}</h3>
-  ${it.p?`<ul class="prompts">${it.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  const dot=sd=>`<span><span class="dot ${sd}${has(it.id,sd)?' on':''}"></span>${NM[sd]}${has(it.id,sd)?'':' · not yet'}</span>`;
+  return `<details class="topic" id="i-${esc(it.id)}" data-topic="${esc(it.id)}"${opened.has(it.id)?' open':''}>
+  <summary><div style="flex:1"><h3>${esc(it.t)}</h3><div class="meta">${dot('his')}${dot('hers')}${st.s?`<span class="pill ${st.s}">${esc(stLabel(st.s))}</span>`:''}</div></div><span class="chev"></span></summary>
+  <div class="body">
+  ${it.p?`<p class="kicker">Think about</p><ul class="prompts" style="margin-top:0">${it.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   <div class="pair">${sideBox(it.id,'his')}${sideBox(it.id,'hers')}</div>
-  ${it.q?`<details><summary>Talk it through together</summary><ul>${it.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
-  <div class="chips" role="group" aria-label="Status">${ST.map(([k,l])=>`<button class="chip${st.s===k?' on':''}" data-st-id="${esc(it.id)}" data-st="${k}" aria-pressed="${st.s===k}">${l}</button>`).join('')}</div>
+  <div class="together">
+  ${it.q?`<p class="kicker">Talk it through together</p><ul>${it.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <p class="kicker">Where did we land?</p>
+  <div class="chips" role="group" aria-label="Where did we land">${ST.map(([k,l])=>`<button class="chip${st.s===k?' on':''}" data-st-id="${esc(it.id)}" data-st="${k}" aria-pressed="${st.s===k}">${l}</button>`).join('')}</div>
   <details${st.notes||st.dec||st.follow?' open':''}><summary>Our notes${st.dec?' · decided':''}${st.follow?' · talk again '+esc(st.follow):''}</summary><div class="grid2">
    <label>Shared notes<textarea data-f="notes" data-id="${esc(it.id)}">${esc(st.notes||'')}</textarea></label>
    <label>What we decided<textarea data-f="dec" data-id="${esc(it.id)}" style="min-height:64px">${esc(st.dec||'')}</textarea></label>
    <label>Follow-up date<input type="date" data-f="follow" data-id="${esc(it.id)}" value="${esc(st.follow||'')}"></label></div></details>
-  ${it.custom&&it.by===me?`<button class="link" data-delq="${esc(it.id)}">Remove this question</button>`:''}</article>`;
+  </div>
+  ${it.custom&&it.by===me?`<button class="link" data-delq="${esc(it.id)}" style="margin-top:10px">Remove this question</button>`:''}</div></details>`;
 }
 const rules=()=>`<details class="rules"><summary>Ground rules before we talk</summary><ul>${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`;
 function addForm(m){return `<div class="card"><h3>Add a question</h3><div class="row" style="margin-top:10px"><input id="nq" placeholder="Your question" maxlength="300">${m.cats?`<select id="nqc">${Object.keys(m.cats).map(c=>`<option>${esc(c)}</option>`).join('')}</select>`:''}<button class="his" data-addq="${m.id}">Add</button></div></div>`}
+const pt=()=>me?(me==='his'?'hers':'his'):null;
+function nextUp(){if(!me)return null;for(let i=0;i<6;i++)for(const it of items(MODS[i]))if(!has(it.id,me))return {i,it};return null}
 function home(){
   const all=MODS.slice(0,6).flatMap(items);const c={};for(const it of all){const s=(S.status[it.id]||{}).s;if(s)c[s]=(c[s]||0)+1}
-  const pct=(a,b)=>b?Math.round(a/b*100):0,pt=me?(me==='his'?'hers':'his'):null;
-  return `<p class="lead">Each of us answers privately on our own phone. When you're ready, send your answers to the other person with a link. Once both have answered, the answers sit side by side.</p>
-  ${me?`<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>${S.got[pt]?`Last got ${esc(NM[pt])}'s answers ${esc(ago(S.got[pt]))}.`:`You haven't received ${esc(NM[pt])}'s answers yet.`}</span><a class="btn" href="#share" style="display:flex;align-items:center;text-decoration:none">Send &amp; receive</a></div>`:''}
-  <div class="totals">${ST.map(([k,l])=>`<div><b>${c[k]||0}</b>${l}</div>`).join('')}</div>
-  <a class="prog" href="#where"><div class="t">His &amp; Hers: where we're at<span>${['his','hers'].filter(s=>String((S.profile[s]||{}).text||'').trim()).length}/2 written</span></div></a>
-  ${MODS.map((m,i)=>{
-    if(m.track){const d=m.items.filter(it=>(S.tracker[it.id]||{}).done).length;return `<a class="prog" href="#m${i}"><div class="t">${i}. ${esc(m.t)}<span>${d}/${m.items.length} done</span></div><div class="bar his"><i style="width:${pct(d,m.items.length)}%"></i></div></a>`}
-    const its=items(m),h=its.filter(x=>has(x.id,'his')).length,s=its.filter(x=>has(x.id,'hers')).length;
-    return `<a class="prog" href="#m${i}"><div class="t">${i}. ${esc(m.t)}<span>${its.length} topics</span></div><div class="bars"><span>Kiefer</span><div class="bar his"><i style="width:${pct(h,its.length)}%"></i></div><span>Ashley</span><div class="bar hers"><i style="width:${pct(s,its.length)}%"></i></div></div></a>`}).join('')}
-  <a class="prog" href="#parking"><div class="t">Parking lot<span>${Object.values(S.parking).filter(p=>alive(p)&&!p.done).length} open</span></div></a>
-  <a class="prog" href="#journal"><div class="t">My private journal<span>Never leaves this phone</span></div></a>`;
+  const pct=(a,b)=>b?Math.round(a/b*100):0,p=pt(),nx=nextUp();
+  const written=['his','hers'].filter(s=>String((S.profile[s]||{}).text||'').trim()).length;
+  const landed=ST.filter(([k])=>c[k]).map(([k,l])=>`${c[k]} ${l.toLowerCase()}`).join(' · ');
+  const row=(i,m)=>{
+    if(m.track){const d=m.items.filter(it=>(S.tracker[it.id]||{}).done).length;return `<a class="mrow" href="#m${i}"><span class="num${d===m.items.length?' done':''}">${i}</span><div class="mt"><b>${esc(m.t)}</b><span class="sm">${d} of ${m.items.length} done</span></div><span class="chev r"></span></a>`}
+    const its=items(m),h=its.filter(x=>has(x.id,'his')).length,s=its.filter(x=>has(x.id,'hers')).length,n=its.length;
+    return `<a class="mrow" href="#m${i}"><span class="num${h===n&&s===n?' done':''}">${i}</span><div class="mt"><b>${esc(m.t)}</b><span class="sm">${n} topics · ${NM.his} ${h} · ${NM.hers} ${s}</span><div class="duo"><div class="bar his"><i style="width:${pct(h,n)}%"></i></div><div class="bar hers"><i style="width:${pct(s,n)}%"></i></div></div></div><span class="chev r"></span></a>`};
+  return `${me?(nx?`<a class="next" href="#m${nx.i}/${esc(nx.it.id)}"><p class="kicker">Next up for you</p><h3>${esc(nx.it.t)}</h3><p class="sm">${esc(MODS[nx.i].t)}${has(nx.it.id,p)?` · ${esc(NM[p])} has answered`:''}</p><span class="go">Answer it</span></a>`:`<div class="next"><p class="kicker">All caught up</p><h3>You've answered every topic.</h3><p class="sm">Send your answers to ${esc(NM[p])}, then talk through the ones you marked "Talk again".</p></div>`):''}
+  ${me?`<div class="sync"><span>${S.got[p]?`Got ${esc(NM[p])}'s answers ${esc(ago(S.got[p]))}`:`No answers from ${esc(NM[p])} yet`}</span><a href="#share">Send &amp; receive</a></div>`:''}
+  <p class="kicker">Start here</p>
+  <div class="list"><a class="mrow" href="#where"><span class="num${written===2?' done':''}">♥</span><div class="mt"><b>His &amp; Hers: where we're at</b><span class="sm">${written} of 2 written</span></div><span class="chev r"></span></a></div>
+  <p class="kicker">The conversations</p>
+  <div class="list">${MODS.map((m,i)=>i<6?row(i,m):'').join('')}</div>
+  <p class="kicker">Next steps</p>
+  <div class="list">${row(6,MODS[6])}</div>
+  ${landed?`<p class="sm" style="margin-top:16px">Where we've landed: ${esc(landed)}.</p>`:''}`;
 }
 function where(){
   const box=s=>{const t=(S.profile[s]||{}).text||'';const cls=`side ${s}`;const lbl=s==='ours'?'Ours · both of us':`${s==='his'?'His':'Hers'} · ${NM[s]}`;
     const editable=s==='ours'?!!me:s===me;
     const ph=s==='hers'?"How I'm feeling about engagement right now…\nWhat I need before I'm ready to be engaged…\nWhat \"enough time together\" means to me…\nThe conversations I most want us to have…\nWhat Kiefer got right or wrong about my view…":'';
     return `<div class="${cls}" style="${s==='ours'?'background:var(--tint)':''}"><div class="lbl"><span>${lbl}</span></div>${editable?`<textarea data-prof="${s}" style="min-height:260px" placeholder="${esc(ph)}">${esc(t)}</textarea>`:(t?`<div class="said">${esc(t)}</div>`:`<p class="empty">Not written yet.</p>`)}</div>`};
-  return `<h2>His &amp; Hers: where we're at</h2><p class="lead">Each of us writes our own statement. Only you can edit yours.</p><div class="pair">${box('his')}${box('hers')}</div><div style="margin-top:12px">${box('ours')}</div>`;
+  return `<a class="back" href="#">← Home</a><h2>His &amp; Hers: where we're at</h2><p class="lead">Each of us writes our own statement. Only you can edit yours.</p><div class="pair">${box('his')}${box('hers')}</div><div style="margin-top:12px">${box('ours')}</div>`;
 }
 function mod(i){
-  const m=MODS[i];
-  if(m.track)return `<h2>${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p>${m.items.map(it=>{const d=!!(S.tracker[it.id]||{}).done;return `<label class="check${d?' done':''}"><input type="checkbox" data-trk="${it.id}"${d?' checked':''}><span>${esc(it.t)}</span></label>`}).join('')}`;
-  const its=items(m);let body;
-  if(m.cats){const cats=[...Object.keys(m.cats)];its.forEach(x=>{if(x.cat&&!cats.includes(x.cat))cats.push(x.cat)});body=cats.map(c=>`<h3 class="cat">${esc(c)}</h3>${its.filter(x=>x.cat===c).map(card).join('')}`).join('')}
-  else body=its.map(card).join('');
-  return `<h2>${i}. ${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p><div class="row" style="margin-bottom:12px">${rules()}</div><button data-copy="${i}">Copy summary</button>${body}${me?addForm(m):''}`;
+  const m=MODS[i],back=`<a class="back" href="#">← All conversations</a>`;
+  const pager=()=>{const pv=i>0?MODS[i-1]:null,nx=MODS[i+1];return `<div class="pager">${pv?`<a href="#m${i-1}"><span>← Previous</span>${esc(pv.t)}</a>`:''}${nx?`<a class="nx" href="#m${i+1}"><span>Next →</span>${esc(nx.t)}</a>`:''}</div>`};
+  if(m.track)return `${back}<h2>${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p>${m.items.map(it=>{const d=!!(S.tracker[it.id]||{}).done;return `<label class="check${d?' done':''}"><input type="checkbox" data-trk="${it.id}"${d?' checked':''}><span>${esc(it.t)}</span></label>`}).join('')}${pager()}`;
+  const its=items(m),p=pt();
+  const mine=me?its.filter(x=>has(x.id,me)).length:0,theirs=p?its.filter(x=>has(x.id,p)).length:0;
+  const todo=x=>me?!has(x.id,me):!(has(x.id,'his')&&has(x.id,'hers')),both=x=>has(x.id,'his')&&has(x.id,'hers');
+  const F=[['all','All',its.length],['todo',me?'Your turn':'Not done',its.filter(todo).length],['both','Both answered',its.filter(both).length]];
+  const shown=its.filter(filt==='todo'?todo:filt==='both'?both:()=>true);
+  let body;
+  if(!shown.length)body=`<p class="empty" style="margin-top:16px">${filt==='todo'?"Nothing left for you here.":"None yet."} <button class="link" data-filt="all">Show all</button></p>`;
+  else if(m.cats){const cats=[...Object.keys(m.cats)];its.forEach(x=>{if(x.cat&&!cats.includes(x.cat))cats.push(x.cat)});body=cats.map(c=>{const l=shown.filter(x=>x.cat===c);return l.length?`<p class="kicker">${esc(c)}</p>${l.map(card).join('')}`:''}).join('')}
+  else body=shown.map(card).join('');
+  return `${back}<p class="kicker" style="margin-top:4px">Part ${i}</p><h2>${esc(m.t)}</h2><p class="lead" style="margin-bottom:8px">${esc(m.d)}</p>
+  ${me?`<p class="sm">You've answered ${mine} of ${its.length} · ${esc(NM[p])} ${theirs} of ${its.length}</p>`:''}
+  ${rules()}
+  <div class="chips" role="group" aria-label="Show">${F.map(([k,l,n])=>`<button class="chip${filt===k?' on':''}" data-filt="${k}" aria-pressed="${filt===k}">${l} · ${n}</button>`).join('')}</div>
+  ${body}${me?addForm(m):''}
+  <div class="row" style="margin-top:8px"><button data-copy="${i}">Copy summary for a counselor</button></div>${pager()}`;
 }
 function parking(){
   const ps=Object.entries(S.parking).filter(([,v])=>alive(v)).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
-  return `<h2>Parking lot</h2><p class="lead">Things that came up mid-conversation, saved for later.</p><div class="row"><input id="np" placeholder="Something to come back to" maxlength="300"><button class="his" data-addp>Add</button></div>
+  return `<h2 style="margin-top:12px">Parking lot</h2><p class="lead">Things that came up mid-conversation, saved for later.</p><div class="row"><input id="np" placeholder="Something to come back to" maxlength="300"><button class="his" data-addp>Add</button></div>
   ${ps.length?ps.map(([id,p])=>`<div class="check${p.done?' done':''}"><input type="checkbox" data-pk="${esc(id)}"${p.done?' checked':''} aria-label="Done"><span style="flex:1">${esc(p.t)}</span><button class="link" data-delp="${esc(id)}">Remove</button></div>`).join(''):'<p class="empty" style="margin-top:16px">Nothing parked yet.</p>'}`;
 }
 function journal(){
   const js=Object.entries(S.journal).filter(([,v])=>v).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
-  return `<h2>My private journal</h2><p class="lead">This stays on this phone. It's never included when you send your answers.</p><textarea id="nj" placeholder="What's on your heart…"></textarea><div class="row" style="margin-top:8px"><button class="his" data-addj>Save entry</button></div>
+  return `<h2 style="margin-top:12px">My private journal</h2><p class="lead">This stays on this phone. It's never included when you send your answers.</p><textarea id="nj" placeholder="What's on your heart…"></textarea><div class="row" style="margin-top:8px"><button class="his" data-addj>Save entry</button></div>
   ${js.map(([id,j])=>`<div class="card"><div style="font-size:13px;color:var(--soft);display:flex;justify-content:space-between"><span>${esc(ago(j.at))}</span><button class="link" data-delj="${esc(id)}">Delete</button></div><div class="said">${esc(j.text)}</div></div>`).join('')}`;
 }
 function share(){
   const pt=me?(me==='his'?'hers':'his'):null;
-  if(!me)return `<h2>Send &amp; receive</h2><p class="lead">Pick who you are at the top first.</p>`;
-  return `<h2>Send &amp; receive</h2><p class="lead">Your answers live on this phone. Nothing is uploaded anywhere. To share, send a link: everything is packed inside it.</p>
+  if(!me)return `<h2 style="margin-top:12px">Send &amp; receive</h2><p class="lead">Pick who you are at the top first.</p>`;
+  return `<h2 style="margin-top:12px">Send &amp; receive</h2><p class="lead">Your answers live on this phone. Nothing is uploaded anywhere. To share, send a link: everything is packed inside it.</p>
   <div class="card"><h3>Send my answers to ${esc(NM[pt])}</h3><p class="sub">Includes your answers, your statement, and our shared notes and lists. Your journal stays here.</p><div class="row" style="margin-top:12px"><button class="${me}" data-send>Send my answers</button></div></div>
   <div class="card"><h3>Add answers from a link</h3><p class="sub">Copy the link (press and hold it, then Copy Link), then tap the button.</p><div class="row" style="margin-top:12px"><button class="his" data-clip>Paste from clipboard</button></div><p class="sub" style="font-size:14px">Or paste it in the box:</p><textarea id="paste" placeholder="Paste the link here" style="min-height:70px;margin-top:10px"></textarea><div class="row" style="margin-top:8px"><button data-paste>Add answers</button></div>
   <p class="sub" style="font-size:14px">${S.got[pt]?`Last added ${esc(ago(S.got[pt]))}.`:'Nothing added yet.'}</p></div>
@@ -306,13 +371,18 @@ function whoBar(){
   if(!me)return `<div class="who"><b>Who's using this phone?</b><button class="his" data-pick="his">I'm Kiefer</button><button class="hers" data-pick="hers">I'm Ashley</button></div>`;
   return `<div class="who"><span>Writing as <b style="color:var(--${me})">${NM[me]}</b> (${me==='his'?'His':'Hers'})</span><button class="link" data-switch>Not you?</button></div>`;
 }
+const ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',parking:'<path d="M6 3h12v18l-6-4-6 4z"/>',share:'<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>',journal:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'};
 function draw(){
   view=(location.hash||'').slice(1);
   if(view.startsWith('import='))view='';
-  $('#who').innerHTML=whoBar();
-  const links=[['','Home'],['where','His & Hers'],...MODS.map((m,i)=>['m'+i,`${i}. ${m.t}`]),['parking','Parking lot'],['share','Send & receive'],['journal','Journal']];
-  $('#nav').innerHTML=links.map(([h,l])=>`<a href="#${h}" class="${view===h?'on':''}">${esc(l)}</a>`).join('');
-  const mi=/^m(\d)$/.exec(view);
+  const mi=/^m(\d)(?:\/(.+))?$/.exec(view);
+  const base=mi?'m'+mi[1]:view;
+  if(base!==lastView){filt='all';lastView=base}
+  if(mi&&mi[2])opened.add(mi[2]);
+  $('#top').innerHTML=view===''?`<div style="padding:26px 0 0"><h1>Kiefer &amp; Ashley</h1><p class="sub">The conversations before the ring. Each of us writes our own side, on our own phone.</p>${whoBar()}</div>`
+    :`<div class="top"><a class="brand" href="#">Kiefer &amp; Ashley</a>${me?`<span class="whos">Writing as <b style="color:var(--${me})">${NM[me]}</b></span>`:''}</div>${me?'':whoBar()}`;
+  const tab=['parking','share','journal'].includes(view)?view:'';
+  $('#nav').innerHTML=[['','Home','home'],['parking','Parking lot','parking'],['share','Send','share'],['journal','Journal','journal']].map(([h,l,ic])=>`<a href="#${h}" class="${tab===h?'on':''}"${tab===h?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg>${l}</a>`).join('');
   $('#app').innerHTML=view==='where'?where():mi&&MODS[+mi[1]]?mod(+mi[1]):view==='parking'?parking():view==='journal'?journal():view==='share'?share():home();
 }
 function summary(i){
@@ -327,6 +397,7 @@ document.addEventListener('click',e=>{
   if(d.pick){me=S.me=d.pick;persist();draw();if(pendingCode){const c=pendingCode;pendingCode=null;openCode(c)}}
   else if('switch' in d){me=S.me=null;persist();draw()}
   else if(d.reveal){reveal.add(d.reveal);draw()}
+  else if(d.filt){filt=d.filt;draw()}
   else if(d.st){const cur=(S.status[d.stId]||{}).s;saveStatus(d.stId,{s:cur===d.st?'':d.st});draw()}
   else if(d.copy){const t=summary(+d.copy);navigator.clipboard.writeText(t).then(()=>toast('Summary copied'),()=>copyBox('Copy this summary',t))}
   else if(d.addq){const v=$('#nq').value.trim();if(!v)return;const c=$('#nqc');put('custom',uid('c'),{mod:d.addq,cat:c?c.value:null,t:v,by:me,at:Date.now()});draw();toast('Question added')}
@@ -341,6 +412,7 @@ document.addEventListener('click',e=>{
   else if('doimport' in d){if(pending){const n=merge(pending);pending=null;b.closest('.modal').remove();stripHash();draw();toast(n?`Added ${n} update${n===1?'':'s'}`:'Already up to date')}}
 });
 const app=$('#app');
+app.addEventListener('toggle',e=>{const id=e.target.dataset&&e.target.dataset.topic;if(id){e.target.open?opened.add(id):opened.delete(id)}},true);
 app.addEventListener('input',e=>{
   const t=e.target,d=t.dataset;
   if(d.ans&&me){const k=d.ans,v=t.value;const sv=document.querySelector(`[data-saved="${CSS.escape(k+'__'+me)}"]`);if(sv)sv.textContent='Typing…';clearTimeout(timers[k]);timers[k]=setTimeout(()=>saveAnswer(k,me,v),700)}
@@ -365,7 +437,7 @@ function route(){
   if(h.startsWith('#import=')){const c=h.slice(8);if(!me){pendingCode=c;draw();toast('Pick who you are, then the answers will be added.');return}openCode(c)}
   draw();
 }
-addEventListener('hashchange',()=>{route();if(!location.hash.startsWith('#import='))scrollTo(0,0)});
+addEventListener('hashchange',()=>{route();if(location.hash.startsWith('#import='))return;const m=/^#m\d\/(.+)$/.exec(location.hash),el=m&&document.getElementById('i-'+m[1]);if(el)el.scrollIntoView({block:'start'});else scrollTo(0,0)});
 addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue)||S;me=S.me}catch(x){}draw()}});
 route();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

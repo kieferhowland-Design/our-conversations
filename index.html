@@ -15,123 +15,134 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tender, plain, private; two people writing in one notebook
-   IDEA: a shared notebook where each page has his ink and her ink side by side
-   PICTURE: the working app itself; every card is a His | Hers spread
-   COLOUR and TYPE: white paper, his deep ink blue, hers sun gold; Fraunces titles, Inter body
-   LAYOUT: modest header with a two-tone ribbon, sticky section links, single column of cards */
+   IDEA: a guided booklet, one question per page, his ink and her ink on each page
+   HIERARCHY: one headline per screen, one filled button per screen, four text sizes (36/19/16/14)
+   COLOUR and TYPE: white paper, his deep ink blue, hers sun gold; Fraunces headlines, Inter everything else
+   LAYOUT: slim header, single column, bottom tabs; topics are one screen each with Previous / Next */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121319);--ink:light-dark(#1d1a17,#ece9e4);--soft:light-dark(#6a645d,#a7a29b);
 --line:light-dark(#e7e3dd,#2a2c35);--card:light-dark(#ffffff,#181a22);--tint:light-dark(#f6f4f1,#1d1f28);
 --his:light-dark(#24489a,#8fb0ff);--hisbg:light-dark(#eef2fb,#1a2238);
---hers:light-dark(#9a6b00,#ffc94a);--hersfill:light-dark(#e8a800,#ffc94a);--hersbg:light-dark(#fff7e2,#2a2414);
+--hers:light-dark(#8a5f00,#ffc94a);--hersfill:light-dark(#e8a800,#ffc94a);--hersbg:light-dark(#fff7e2,#2a2414);
 --ok:light-dark(#1f7a4d,#6fd3a0);--warn:light-dark(#b3401f,#ff9a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.1;text-wrap:balance;margin:0}
-h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px;font-weight:500;line-height:1.25}
-.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
-header{padding:0}
-.ribbon{height:8px;display:flex}.ribbon i{flex:1}.ribbon i:first-child{background:var(--his)}.ribbon i:last-child{background:var(--hersfill)}
-.sub{color:var(--soft);margin:8px 0 0}
-.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;padding:12px 14px;background:var(--tint);border-radius:12px}
-.who b{font-weight:600}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 4px}
-.brand{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:19px;color:var(--ink);text-decoration:none}
-.whos{font-size:13px;color:var(--soft)}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;font-size:12px;font-weight:500;color:var(--soft);text-decoration:none}
-.tabs a.on{color:var(--his)}
-.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-main{padding:12px 0 120px}
-.back{display:inline-flex;align-items:center;min-height:40px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
-.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
-details.topic{margin-top:10px}
-.topic>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:64px}
-.topic>summary::-webkit-details-marker{display:none}
-.topic h3{font-size:17px}
-.topic[open]>summary{border-bottom:1px solid var(--line)}
-.topic .body{padding:2px 16px 16px}
-.meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:var(--soft);align-items:center}
-.dot{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;display:inline-block;margin-right:5px}
-.dot.his{color:var(--his)}.dot.hers{color:var(--hersfill)}.dot.on{background:currentColor}
-.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--ink)}
-.pill.aligned{color:var(--ok)}.pill.core{color:var(--warn)}
-.chev{margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .2s}
-.topic[open] .chev{transform:rotate(-135deg)}.chev.r{transform:rotate(-45deg)}
-@media(prefers-reduced-motion:reduce){.chev{transition:none}}
-.together{margin-top:16px;padding:4px 14px 14px;border-radius:12px;background:var(--tint)}
-.together .kicker{margin-top:12px}
-.together ul{margin:0;padding-left:20px;font-size:15px}
-.together .chips{margin-top:0}
-.together .chip{background:var(--card)}.together .chip.on{background:var(--ink)}
-.next{display:block;text-decoration:none;color:inherit;border:0;background:var(--hisbg);border-radius:16px;padding:16px 18px;margin:8px 0 14px}
-.next .kicker{margin:0 0 4px;color:var(--his)}
-.next h3{font-size:20px}
-.next .sm{font-size:14px;color:var(--soft);margin-top:4px}
-.next .go{display:inline-flex;align-items:center;margin-top:12px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--his);color:var(--bg);font-weight:600;font-size:14px}
-.list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
-.mrow{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;color:inherit;min-height:64px}
-.mrow+.mrow{border-top:1px solid var(--line)}
-.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:14px;font-weight:600}
-.num.done{background:var(--ok);color:var(--bg)}
-.mt{flex:1;display:grid;gap:3px}
-.mt b{font-weight:600}
-.sm{font-size:13px;color:var(--soft)}
-.duo{display:grid;gap:3px;margin-top:4px}.duo .bar{height:4px}
-.sync{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--soft);padding:2px 0 8px}
-.sync a{color:var(--his);font-weight:500}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-.pager a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;font-size:14px}
-.pager a span{display:block;font-size:12px;color:var(--soft)}
-.pager a.nx{text-align:right;grid-column:2}
-.lead{font-size:17px;color:var(--soft);margin:10px 0 18px;max-width:64ch}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,7.6vw,36px)}
+h3{font-family:Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.3;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+.ribbon{height:6px;display:flex}.ribbon i{flex:1;background:var(--his)}.ribbon i+i{background:var(--hersfill)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 2px}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:16px;color:var(--soft);text-decoration:none}
+.whos{font-size:14px;display:flex;align-items:center;gap:6px}
+main{padding:8px 0 120px}
+.bare main{padding-bottom:40px}
+.sm{font-size:14px;color:var(--soft)}
+.lead{font-size:16px;color:var(--soft);margin:8px 0 14px;max-width:60ch}
+.empty{color:var(--soft);font-size:15px;font-style:italic;margin:0}
+.back{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;color:var(--soft);text-decoration:none;font-size:15px;font-weight:500}
 button,.btn{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--his);outline-offset:2px}
-button.his{background:var(--his);color:var(--bg);border-color:var(--his)}
-button.hers{background:var(--hersfill);color:#1d1a17;border-color:var(--hersfill)}
-button.link{border:0;background:none;padding:0 4px;min-height:32px;color:var(--soft);text-decoration:underline}
+button.link{border:0;background:none;padding:0 4px;min-height:32px;color:var(--soft);text-decoration:underline;font-size:inherit}
+.primary,button.primary{display:flex;width:100%;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:0;background:var(--his);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none;margin-top:18px}
+.primary.hers{background:var(--hersfill);color:#1d1a17}
 textarea,input,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 textarea{min-height:96px;resize:vertical;line-height:1.5}
+details{margin-top:12px}summary{cursor:pointer;font-weight:500;font-size:15px;min-height:36px;display:flex;align-items:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
-.prompts{margin:10px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
-@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
-.side{border-radius:12px;padding:12px}
-.side.his{background:var(--hisbg)}.side.hers{background:var(--hersbg)}
-.side .lbl{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
-.side.his .lbl{color:var(--his)}.side.hers .lbl{color:var(--hers)}
-.side textarea{background:var(--card)}
-.said{white-space:pre-wrap;font-size:15px}
-.empty{color:var(--soft);font-size:14px;font-style:italic}
-.saved{font-weight:400;color:var(--soft)}
-details{margin-top:12px}summary{cursor:pointer;font-weight:500;font-size:15px;min-height:32px;display:flex;align-items:center}
-details ul{margin:6px 0;padding-left:20px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chip{min-height:36px;padding:0 12px;border-radius:999px;font-size:13px;background:var(--tint);border:1px solid transparent}
-.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.grid2{display:grid;gap:10px;margin-top:8px}
-.grid2 label{font-size:13px;color:var(--soft)}
-.hist{font-size:13px;color:var(--soft)}.hist p{margin:6px 0;white-space:pre-wrap}
-.cat{margin:30px 0 4px;font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--soft)}
+.card .sub{color:var(--soft);margin:6px 0 0;font-size:15px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>input,.row>select{flex:1 1 200px}
-.bar{height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.bar{height:6px;border-radius:99px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--his);transition:width .4s}
+.bar.hers i{background:var(--hersfill)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
-.bar.his i{background:var(--his)}.bar.hers i{background:var(--hersfill)}
-.check{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);min-height:44px}
+.progline{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:6px}
+/* home */
+.nexthero{padding:18px 0 26px;border-bottom:1px solid var(--line)}
+.nexthero h2{margin:6px 0 4px}
+h3.sec{margin:30px 0 2px}
+.rw{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;min-height:64px}
+.rw>div{flex:1;display:grid;gap:2px}.rw b{font-size:17px;font-weight:600}
+.chev{flex:none;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(-45deg)}
+.sync{margin-top:20px}.sync a{color:var(--his)}
+/* topic */
+.segs{display:flex;gap:3px;margin:4px 0 8px}.segs a{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.segs a.mine{background:color-mix(in srgb,var(--his) 40%,var(--line))}.segs a.both{background:var(--his)}.segs a.cur{outline:2px solid var(--ink);outline-offset:2px}
+select.jump{font-size:15px;color:var(--soft)}
+.topich{margin:22px 0 4px}
+ul.ask{margin:8px 0 0;padding-left:20px;font-size:16px;color:var(--soft)}ul.ask li+li{margin-top:4px}
+.ctx{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.ctx summary{font-size:15px;color:var(--ink)}
+.ctx dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;margin:4px 0 14px;font-size:14px}
+.ctx dt{font-weight:600}.ctx dt.his{color:var(--his)}.ctx dt.hers{color:var(--hers)}
+.ctx dd{margin:0;color:var(--soft)}.ctx a{color:var(--his);font-weight:500}.ctx dd b{font-weight:500;color:var(--ink)}
+.pair.answers{display:block}
+.ans{margin-top:26px}
+.ans .lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.ans .lab b{font-size:16px;font-weight:600}.ans .lab span{font-size:13px;color:var(--soft)}
+.ans textarea{min-height:150px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.ans.his textarea:focus{border-color:var(--his)}.ans.hers textarea:focus{border-color:var(--hersfill)}
+.name.his{color:var(--his)}.name.hers{color:var(--hers)}
+.txt{white-space:pre-wrap;font-size:16px;border-left:3px solid var(--line);padding:2px 0 2px 14px}
+.ans.his .txt{border-color:var(--his)}.ans.hers .txt{border-color:var(--hersfill)}
+.reacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.reacts button{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px}
+.reacts button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.got{margin-top:8px;font-size:14px;color:var(--soft)}.got b{color:var(--ink);font-weight:600}
+.hist{font-size:13px;color:var(--soft)}.hist p{margin:6px 0;white-space:pre-wrap}
+.talk{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.talk ul{margin:10px 0 0;padding-left:20px}
+.q2{font-weight:600;margin:22px 0 10px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg button{min-height:48px;padding:0 10px;border-radius:12px;font-size:14px;border:1.5px solid var(--line);background:var(--bg)}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.talk details summary{color:var(--soft)}
+.grid2{display:grid;gap:10px;margin-top:8px}.grid2 label{font-size:14px;color:var(--soft)}
+.extra{margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+.stepbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:9;background:var(--bg);border-top:1px solid var(--line)}
+.stepbar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:10px;padding-bottom:10px}
+.stepbar a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.stepbar a.nx{background:var(--his);border-color:var(--his);color:var(--bg)}
+.stepbar a.off{visibility:hidden}
+.focus{padding-bottom:80px}
+.rules{margin-top:16px}.rules summary{color:var(--soft)}.rules ul{margin:4px 0;padding-left:20px;font-size:15px}
+/* lists */
+.check{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);min-height:52px}
 .check input{width:22px;height:22px;flex:none}
 .check.done span{text-decoration:line-through;color:var(--soft)}
-.rules{background:var(--tint);border-radius:12px;padding:4px 14px 10px;margin:14px 0 4px;width:100%}
-.note{padding:10px 14px;border-radius:10px;background:var(--hersbg);font-size:14px;margin-top:12px}
+.side{border-radius:12px;padding:12px;margin-top:12px}
+.side.his{background:var(--hisbg)}.side.hers{background:var(--hersbg)}.side.ours{background:var(--tint)}
+.side .lbl{font-size:14px;font-weight:600;margin-bottom:6px}
+.side.his .lbl{color:var(--his)}.side.hers .lbl{color:var(--hers)}
+.side textarea{background:var(--card)}
+.said{white-space:pre-wrap}
+/* pick + quiz */
+.pick{padding:12vh 0 0}
+.pick .who2{display:grid;gap:12px;margin-top:28px}
+.pick .who2 button{min-height:72px;border-radius:16px;font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:650;border:0}
+.pick .who2 .his{background:var(--his);color:var(--bg)}.pick .who2 .hers{background:var(--hersfill);color:#1d1a17}
+.qbar{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:4px}
+.qbar .bar{flex:1}
+.qbar button{min-height:40px;padding:0 6px;border:0;background:none;color:var(--soft);font-weight:500}
+.qsec{margin-top:26px}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{min-height:56px;text-align:left;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;font-weight:500}
+.opt.on{border-color:var(--me);background:color-mix(in srgb,var(--me) 10%,var(--bg))}
+.recap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:18px 0 0;font-size:15px}
+.recap dt{color:var(--soft)}.recap dd{margin:0;font-weight:500}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:15;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.on{opacity:1}
 .modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:20}
 .modal>div{background:var(--card);border-radius:16px;padding:18px;width:min(640px,100%)}
 .modal textarea{min-height:300px;font-size:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;font-size:12px;font-weight:500;color:var(--soft);text-decoration:none}
+.tabs a.on{color:var(--his)}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bare .tabs,.bare #top{display:none}
 </style>
 </head>
 <body>
@@ -141,9 +152,8 @@ details ul{margin:6px 0;padding-left:20px}
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
 <div id="toast" role="status"></div>
 <script>
-
 {
-const NM={his:'Kiefer',hers:'Ashley'};
+const NM={his:'Kiefer',hers:'Ashley'},SHOW={his:'Kiefer',hers:'Ashley ☀️'};
 const RULES=["We're on the same team. The problem is the thing in front of us, not each other.","Curiosity before conclusions: \"Help me understand\" before \"I think.\"","Repeat back what you heard before responding.","One topic per conversation. Put the rest in the parking lot.","It's okay to pause. Set a time to come back to it.","Pray before and after if that helps.","Different isn't the same as wrong."];
 const ST=[['aligned','Aligned'],['workable','Different, but workable'],['again','Talk again'],['core','Core disagreement']];
 const T=(id,t,p,q)=>({id,t,p,q});
@@ -189,22 +199,76 @@ T('t4-7','Love and appreciation',['How do you most feel loved?','What does the o
 let qn=0;const m5=MODS[5];m5.items=[];for(const [c,qs] of Object.entries(m5.cats))for(const q of qs)m5.items.push({id:'q'+(++qn),t:q,cat:c});
 MODS[6].items=MODS[6].track.map((t,i)=>({id:'k'+(i+1),t}));
 
-const COLS=['answers','status','profile','custom','parking','tracker'];
+MODS.splice(1,0,{id:'mb',t:'Where We Come From',d:'Topics shaped by how each of us grew up.',gen:true,items:[]});
+const TRACK=MODS.find(m=>m.track);
+
+/* ---------- background quiz ---------- */
+const TREAT=[['warm','Warm and involved'],['busy','Loving, but busy'],['strict','Strict or distant'],['hurt','In ways that hurt'],['na','Prefer not to say']];
+const QZ=[
+{k:'where',s:'Your family',q:'Where did you mostly grow up?',o:[['city','A city'],['suburb','The suburbs'],['town','A small town'],['rural','The country or a farm'],['moved','We moved around a lot']]},
+{k:'family',s:'Your family',q:'Who raised you?',o:[['both','Both my parents, together'],['one','Mostly one parent'],['split','My parents split, I went back and forth'],['step','A parent and a step-parent'],['other','Grandparents or other family']]},
+{k:'apart',s:'Your family',q:'What happened between your parents?',if:a=>['one','split','step'].includes(a.family),o:[['divorce','They divorced or separated'],['death','A parent passed away'],['never','They were never together'],['na','Prefer not to say']]},
+{k:'age',s:'Your family',q:a=>a.apart==='death'?'How old were you when your parent died?':'How old were you when they split?',if:a=>['divorce','death'].includes(a.apart),o:[['u5','Under 5'],['5-12','5 to 12'],['13-18','13 to 18'],['adult','An adult']]},
+{k:'other',s:'Your family',q:'How present was your other parent?',if:a=>['divorce','never'].includes(a.apart),o:[['lot','A lot'],['some','Some'],['little','Very little'],['none','Not at all']]},
+{k:'stepp',s:'Your family',q:'How was life with your step-parent?',if:a=>a.family==='step',o:[['warm','Warm, like family'],['fine','Fine'],['hard','Hard'],['vhard','Very hard']]},
+{k:'marriage',s:'Your family',q:"How would you describe your parents' marriage?",if:a=>a.family==='both',o:[['steady','Loving and steady'],['distant','Good, but distant'],['rocky','Tense or rocky'],['hard','Hard to be around'],['na','Prefer not to say']]},
+{k:'dad',s:'Your family',q:'How did your father treat you?',if:a=>a.family==='both',o:TREAT},
+{k:'mom',s:'Your family',q:'How did your mother treat you?',if:a=>a.family==='both',o:TREAT},
+{k:'main',s:'Your family',q:a=>a.family==='other'?'How did the people who raised you treat you?':'How did the parent who raised you treat you?',if:a=>a.family&&a.family!=='both',o:TREAT},
+{k:'sib',s:'Your family',q:'Where do you fall among siblings?',o:[['only','Only child'],['oldest','Oldest'],['middle','Somewhere in the middle'],['youngest','Youngest']]},
+{k:'fin',s:'Money',q:'Growing up, money was…',o:[['tight','Tight, we went without'],['careful','Enough, but careful'],['comfortable','Comfortable'],['plenty','Plenty']]},
+{k:'talk',s:'Money',q:'How did your family talk about money?',o:[['open','Openly, I knew the details'],['some','Sometimes'],['private','Rarely, it was private'],['fights','It caused fights']]},
+{k:'lesson',s:'Money',q:'The main money lesson at home was…',o:[['save','Save it and be careful'],['enjoy','Enjoy it, it comes and goes'],['give','Give generously, it isn’t ours'],['worry','Worry about it'],['none','I never really learned one']]},
+{k:'handled',s:'Money',q:'Who handled money at home?',if:a=>a.family==='both'||a.family==='step',o:[['dad','Mostly Dad'],['mom','Mostly Mom'],['both','Both, together'],['unsure','Not sure']]},
+{k:'conflict',s:'Feelings and conflict',q:'When there was conflict at home, it…',o:[['talked','Got talked through'],['loud','Got loud, then passed'],['quiet','Went quiet and got swept under'],['scary','Was scary']]},
+{k:'feel',s:'Feelings and conflict',q:'Showing feelings at home was…',o:[['encouraged','Encouraged'],['some','Okay for some feelings'],['private','Kept private'],['discouraged','Discouraged']]},
+{k:'love',s:'Feelings and conflict',q:'Love at home was mostly shown by…',o:[['words','Words'],['time','Time together'],['touch','Hugs and affection'],['acts','Doing things for each other'],['gifts','Gifts'],['hard','Hard to say']]},
+{k:'sorry',s:'Feelings and conflict',q:'After a fight, did people apologise?',o:[['yes','Yes, clearly'],['moved','Not really, things just moved on'],['rarely','Rarely or never']]},
+{k:'faith',s:'Faith',q:'Faith at home was…',o:[['central','Central, every day'],['sunday','Mostly a Sunday thing'],['quiet','There, but quiet'],['none','Not part of it'],['own','I came to faith on my own']]},
+{k:'faithfelt',s:'Faith',q:'How did faith at home feel?',if:a=>['central','sunday','quiet'].includes(a.faith),o:[['life','Life-giving'],['good','Mostly good'],['rules','Heavy on rules'],['hurt','Hard or hurtful']]},
+{k:'keep',s:'Looking ahead',q:'One thing from your family you want to keep',text:'A tradition, a habit, a way of being…'},
+{k:'change',s:'Looking ahead',q:'One thing you want to do differently',text:'Something you want our home to do better…'}];
+const QK=Object.fromEntries(QZ.map(q=>[q.k,q]));
+const SHORT={where:'Grew up',family:'Raised by',apart:'Parents',age:'Age then',other:'Other parent',stepp:'Step-parent',marriage:"Parents' marriage",dad:'Father',mom:'Mother',main:'Parent who raised me',sib:'Siblings',fin:'Money',talk:'Money talk',lesson:'Money lesson',handled:'Who handled money',conflict:'Conflict',feel:'Feelings',love:'Love shown by',sorry:'Apologies',faith:'Faith at home',faithfelt:'Faith felt',keep:'Want to keep',change:'Want to change'};
+const qText=(q,a)=>typeof q.q==='function'?q.q(a):q.q;
+const optLabel=(k,v)=>{const q=QK[k];if(!q||v==null||v==='')return '';if(q.text)return String(v);const o=(q.o||[]).find(x=>x[0]===v);return o?o[1]:''};
+const steps=a=>QZ.filter(q=>!q.if||q.if(a));
+
+/* background-shaped topics and context */
+const GEN=[
+ {id:'b-home',t:'The homes we came from',p:['What was an ordinary evening like in your house?','What do you want our home to feel like?'],q:['What do we each want to carry forward, and what do we want to leave behind?'],ctx:['where','family','sib','keep','change']},
+ {id:'b-money',t:'What money meant growing up',p:['What did your family teach you about money without saying it?','What do you worry about with money now?'],q:['Where might our money habits clash, and what is our plan?'],ctx:['fin','talk','lesson','handled']},
+ {id:'b-split',t:'When families come apart',when:a=>['divorce','never','death'].includes(a.apart),p:['How did it shape what you believe about commitment?','What do you need from me to feel secure?'],q:['What would help us both trust that we are in this for good?'],ctx:['apart','age','other','stepp']},
+ {id:'b-parents',t:"Our parents' marriages",when:a=>a.family==='both',p:["What did your parents' marriage show you about love?",'What do you want to copy, and what do you want to avoid?'],q:['Which of their patterns do we already see in us?'],ctx:['marriage','dad','mom','handled']},
+ {id:'b-conflict',t:'How conflict sounded at home',p:['When we argue, what do you expect to happen next?','What makes you shut down, or push harder?'],q:['What do we each need in a hard conversation?'],ctx:['conflict','feel','sorry']},
+ {id:'b-love',t:'How love was shown',p:['What made you feel loved as a kid?','What do you wish you had more of?'],q:['How can we show love in the way the other person hears it?'],ctx:['love','feel','dad','mom','main']},
+ {id:'b-faith',t:'Faith in the homes we grew up in',p:['What did faith look like at home?','What do you want it to look like in ours?'],q:['What do we want our kids to see about faith?'],ctx:['faith','faithfelt']},
+ {id:'b-hurt',t:'Old hurts we carry',when:a=>[a.dad,a.mom,a.main].includes('hurt')||a.stepp==='vhard'||a.conflict==='scary'||a.faithfelt==='hurt',p:['Is there something from growing up that still shows up between us?','How can I be gentle with it?'],q:['Is this something we want to bring to a counselor?'],ctx:['dad','mom','main','stepp','conflict']}];
+const CTX={'t3-4':['fin','talk','lesson','handled'],'t4-1':['conflict','feel','sorry'],'t4-2':['love','feel'],'t4-3':['family','marriage','apart','other'],'t4-4':['handled','marriage','family'],'t4-6':['sorry','conflict'],'t4-7':['love','feel'],'t2-2':['faith','faithfelt'],'t2-5':['faith','faithfelt','family'],'t2-4':['conflict','faith'],'t1-4':['family','marriage']};
+const CATCTX={'Money':['fin','talk','lesson'],'Emotions & Communication':['conflict','feel','sorry'],'Kids & Parenting':['family','faith'],'Boundaries & Commitment':['family','marriage','apart']};
+
+/* ---------- state ---------- */
+const COLS=['answers','status','profile','custom','parking','tracker','react','bg'];
 const KEY='oc-v1';
-const blank=()=>({v:1,me:null,answers:{},status:{},profile:{},custom:{},parking:{},tracker:{},journal:{},got:{}});
+const blank=()=>({v:1,me:null,answers:{},status:{},profile:{},custom:{},parking:{},tracker:{},react:{},bg:{},journal:{},got:{}});
 let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const b=blank();for(const k in b)if(s[k]==null)s[k]=b[k];return s}}catch(e){}return blank()})();
-let me=S.me,dirty=false,view='',pending=null,filt='all',lastView=null;
-const reveal=new Set(),opened=new Set(),timers={};
+let me=S.me,view='',lastView=null,pending=null,pendingCode=null,qpos=-1;
+const reveal=new Set(),timers={};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const alive=v=>v&&!v.deleted;
+const pt=()=>me?(me==='his'?'hers':'his'):null;
 const ago=t=>{if(!t)return'';const d=new Date(t);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(timers.toast);timers.toast=setTimeout(()=>t.classList.remove('on'),2800)}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Couldn't save on this device.")}}
 function put(col,id,data){S[col][id]=data;persist()}
-function del(col,id){S[col][id]=col==='journal'?undefined:{deleted:true,at:Date.now()};if(col==='journal')delete S.journal[id];persist()}
+function del(col,id){if(col==='journal')delete S.journal[id];else S[col][id]={deleted:true,at:Date.now()};persist()}
 
-const items=m=>m.items.concat(Object.entries(S.custom).filter(([,v])=>alive(v)&&v.mod===m.id).sort((a,b)=>(a[1].at||0)-(b[1].at||0)).map(([id,v])=>({id,t:String(v.t||''),cat:v.cat,custom:true,by:v.by})));
+const myBg=()=>{const b=S.bg[me];return b&&b.a?b:{a:{},shared:null,done:0,at:0}};
+const bgOf=s=>{const b=S.bg[s];if(!b||!b.done||!b.a)return null;if(s===me||b.shared)return b.a;return null};
+const genTopics=()=>{const as=['his','hers'].map(bgOf).filter(Boolean);if(!as.length)return [];return GEN.filter(g=>!g.when||as.some(g.when)).map(g=>({...g,gen:true}))};
+const items=m=>(m.gen?genTopics():m.items).concat(Object.entries(S.custom).filter(([,v])=>alive(v)&&v.mod===m.id).sort((a,b)=>(a[1].at||0)-(b[1].at||0)).map(([id,v])=>({id,t:String(v.t||''),cat:v.cat,custom:true,by:v.by})));
+const convo=()=>MODS.map((m,i)=>({m,i})).filter(x=>!x.m.track);
 const ans=(id,s)=>S.answers[id+'__'+s]||{};
 const has=(id,s)=>!!String(ans(id,s).text||'').trim();
 
@@ -216,6 +280,7 @@ function saveAnswer(id,side,text){
   const el=document.querySelector(`[data-saved="${CSS.escape(key)}"]`);if(el)el.textContent='Saved';
 }
 function saveStatus(id,patch){put('status',id,{...(S.status[id]||{}),...patch,at:Date.now()})}
+function saveBg(patch){put('bg',me,{...myBg(),...patch,at:Date.now()})}
 
 /* ---------- share links ---------- */
 const b64u=b=>{let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -241,19 +306,24 @@ function clean(p){
       else if(c==='profile')v={text:str(d.text,40000),at:num(d.at)};
       else if(c==='custom')v={mod:str(d.mod,8),cat:d.cat==null?null:str(d.cat,80),t:str(d.t,300),by:['his','hers'].includes(d.by)?d.by:null,at:num(d.at)};
       else if(c==='parking')v={t:str(d.t,300),done:!!d.done,by:['his','hers'].includes(d.by)?d.by:null,at:num(d.at)};
+      else if(c==='react')v={r:['same','love','talk',''].includes(d.r)?d.r:'',at:num(d.at)};
+      else if(c==='bg'){if(id!==p.from)continue;const a={};if(d.a&&typeof d.a==='object')for(const [k,x] of Object.entries(d.a))if(QK[k])a[k]=str(x,500);v={a,shared:d.shared===true,done:num(d.done),at:num(d.at)}}
       else v={done:!!d.done,at:num(d.at)};
       out[c][id]=v}}
   return out}
 function merge(p){let n=0;for(const c of COLS)for(const [id,d] of Object.entries(p[c])){const cur=S[c][id];if(!cur||num(d.at)>num(cur.at)){S[c][id]=d;n++}}
   S.got[p.from]=Date.now();persist();return n}
 function payload(){const p={v:1,from:me,at:Date.now()};
-  for(const c of COLS){p[c]={};for(const [id,d] of Object.entries(S[c])){if(!d)continue;if(c==='answers'&&!id.endsWith('__'+me))continue;if(c==='profile'&&id===(me==='his'?'hers':'his'))continue;p[c][id]=d}}
+  for(const c of COLS){p[c]={};for(const [id,d] of Object.entries(S[c])){if(!d)continue;
+    if((c==='answers'||c==='react')&&!id.endsWith('__'+me))continue;
+    if(c==='profile'&&id===pt())continue;
+    if(c==='bg'){if(id!==me)continue;p[c][id]=d.shared?d:{a:{},shared:false,done:d.done||0,at:d.at||0};continue}
+    p[c][id]=d}}
   return p}
 async function openCode(code){
   try{pending=clean(await dec(code))}catch(e){toast("That link didn't work. Ask for a fresh one.");return}
-  const n=Object.keys(pending.answers).length;
-  const own=pending.from===me;
-  modal(`<h3>${own?'Restore your own answers?':`Add ${esc(NM[pending.from])}'s answers?`}</h3><p class="lead" style="margin:10px 0">${n} answer${n===1?'':'s'}, plus shared notes and lists. Newer edits win; nothing on this phone is deleted.</p><div class="row"><button class="his" data-doimport>Add them</button><button data-close>Cancel</button></div>`);
+  const n=Object.keys(pending.answers).length,own=pending.from===me;
+  modal(`<h3>${own?'Restore your own answers?':`Add ${esc(NM[pending.from])}'s answers?`}</h3><p class="lead" style="margin:10px 0">${n} answer${n===1?'':'s'}, plus shared notes and lists. Newer edits win; nothing on this phone is deleted.</p><div class="row"><button class="primary" style="width:auto;margin:0;padding:0 18px" data-doimport>Add them</button><button data-close>Cancel</button></div>`);
 }
 function stripHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
 async function sendMine(){
@@ -261,147 +331,140 @@ async function sendMine(){
   const url=location.origin+location.pathname+'#import='+await enc(payload());
   const text=`${NM[me]}'s answers for Our Conversations. Open this link to add them to your app.`;
   try{if(navigator.share){await navigator.share({title:'Our Conversations',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it in a text to '+NM[me==='his'?'hers':'his']+'.');return}catch(e){}
+  try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it in a text to '+NM[pt()]+'.');return}catch(e){}
   copyBox('Copy this link and send it',url);
 }
 function modal(html){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.remove()});document.body.appendChild(d);return d}
 function copyBox(title,t){const d=modal(`<h3>${esc(title)}</h3><textarea readonly style="margin-top:10px"></textarea><div class="row" style="margin-top:10px"><button data-close>Close</button></div>`);const ta=d.querySelector('textarea');ta.value=t;ta.select()}
 
 /* ---------- views ---------- */
-function sideBox(id,s){
-  const a=ans(id,s),mine=s===me,cls=`side ${s}`,lbl=`${s==='his'?'His':'Hers'} · ${NM[s]}`;
-  if(mine)return `<div class="${cls}"><div class="lbl"><span>${lbl} (you)</span><span class="saved" data-saved="${esc(id+'__'+s)}">${a.at?'Saved '+esc(ago(a.at)):''}</span></div><textarea data-ans="${esc(id)}" aria-label="Your answer" placeholder="Write your answer…">${esc(a.text||'')}</textarea>${hist(a)}</div>`;
-  let body;
-  if(!has(id,s))body=`<p class="empty">Not answered yet${me?`, or not sent to you yet`:''}.</p>`;
-  else if(me&&!has(id,me)&&!reveal.has(id))body=`<p class="empty">${NM[s]} has answered. Write yours first, then it shows here.</p><button class="link" data-reveal="${esc(id)}">Show anyway</button>`;
-  else body=`<div class="said">${esc(a.text)}</div>${hist(a)}`;
-  return `<div class="${cls}"><div class="lbl"><span>${lbl}</span><span class="saved">${a.at&&has(id,s)?esc(ago(a.at)):''}</span></div>${body}</div>`;
-}
+const ST_L=k=>(ST.find(x=>x[0]===k)||[])[1]||'';
+const REACT=[['same','Same here'],['love','Love this'],['talk',"Let's talk"]];
 function hist(a){const h=Array.isArray(a.hist)?a.hist:[];return h.length?`<details class="hist"><summary>Earlier versions (${h.length})</summary>${h.map(x=>`<p><b>${esc(ago(x.at))}</b><br>${esc(x.text)}</p>`).join('')}</details>`:''}
-const stLabel=k=>(ST.find(x=>x[0]===k)||[])[1]||'';
-function card(it){
-  const st=S.status[it.id]||{};
-  const dot=sd=>`<span><span class="dot ${sd}${has(it.id,sd)?' on':''}"></span>${NM[sd]}${has(it.id,sd)?'':' · not yet'}</span>`;
-  return `<details class="topic" id="i-${esc(it.id)}" data-topic="${esc(it.id)}"${opened.has(it.id)?' open':''}>
-  <summary><div style="flex:1"><h3>${esc(it.t)}</h3><div class="meta">${dot('his')}${dot('hers')}${st.s?`<span class="pill ${st.s}">${esc(stLabel(st.s))}</span>`:''}</div></div><span class="chev"></span></summary>
-  <div class="body">
-  ${it.p?`<p class="kicker">Think about</p><ul class="prompts" style="margin-top:0">${it.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  <div class="pair">${sideBox(it.id,'his')}${sideBox(it.id,'hers')}</div>
-  <div class="together">
-  ${it.q?`<p class="kicker">Talk it through together</p><ul>${it.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  <p class="kicker">Where did we land?</p>
-  <div class="chips" role="group" aria-label="Where did we land">${ST.map(([k,l])=>`<button class="chip${st.s===k?' on':''}" data-st-id="${esc(it.id)}" data-st="${k}" aria-pressed="${st.s===k}">${l}</button>`).join('')}</div>
-  <details${st.notes||st.dec||st.follow?' open':''}><summary>Our notes${st.dec?' · decided':''}${st.follow?' · talk again '+esc(st.follow):''}</summary><div class="grid2">
-   <label>Shared notes<textarea data-f="notes" data-id="${esc(it.id)}">${esc(st.notes||'')}</textarea></label>
-   <label>What we decided<textarea data-f="dec" data-id="${esc(it.id)}" style="min-height:64px">${esc(st.dec||'')}</textarea></label>
-   <label>Follow-up date<input type="date" data-f="follow" data-id="${esc(it.id)}" value="${esc(st.follow||'')}"></label></div></details>
-  </div>
-  ${it.custom&&it.by===me?`<button class="link" data-delq="${esc(it.id)}" style="margin-top:10px">Remove this question</button>`:''}</div></details>`;
-}
-const rules=()=>`<details class="rules"><summary>Ground rules before we talk</summary><ul>${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`;
-function addForm(m){return `<div class="card"><h3>Add a question</h3><div class="row" style="margin-top:10px"><input id="nq" placeholder="Your question" maxlength="300">${m.cats?`<select id="nqc">${Object.keys(m.cats).map(c=>`<option>${esc(c)}</option>`).join('')}</select>`:''}<button class="his" data-addq="${m.id}">Add</button></div></div>`}
-const pt=()=>me?(me==='his'?'hers':'his'):null;
-function nextUp(){if(!me)return null;for(let i=0;i<6;i++)for(const it of items(MODS[i]))if(!has(it.id,me))return {i,it};return null}
-function home(){
-  const all=MODS.slice(0,6).flatMap(items);const c={};for(const it of all){const s=(S.status[it.id]||{}).s;if(s)c[s]=(c[s]||0)+1}
-  const pct=(a,b)=>b?Math.round(a/b*100):0,p=pt(),nx=nextUp();
-  const written=['his','hers'].filter(s=>String((S.profile[s]||{}).text||'').trim()).length;
-  const landed=ST.filter(([k])=>c[k]).map(([k,l])=>`${c[k]} ${l.toLowerCase()}`).join(' · ');
-  const row=(i,m)=>{
-    if(m.track){const d=m.items.filter(it=>(S.tracker[it.id]||{}).done).length;return `<a class="mrow" href="#m${i}"><span class="num${d===m.items.length?' done':''}">${i}</span><div class="mt"><b>${esc(m.t)}</b><span class="sm">${d} of ${m.items.length} done</span></div><span class="chev r"></span></a>`}
-    const its=items(m),h=its.filter(x=>has(x.id,'his')).length,s=its.filter(x=>has(x.id,'hers')).length,n=its.length;
-    return `<a class="mrow" href="#m${i}"><span class="num${h===n&&s===n?' done':''}">${i}</span><div class="mt"><b>${esc(m.t)}</b><span class="sm">${n} topics · ${NM.his} ${h} · ${NM.hers} ${s}</span><div class="duo"><div class="bar his"><i style="width:${pct(h,n)}%"></i></div><div class="bar hers"><i style="width:${pct(s,n)}%"></i></div></div></div><span class="chev r"></span></a>`};
-  return `${me?(nx?`<a class="next" href="#m${nx.i}/${esc(nx.it.id)}"><p class="kicker">Next up for you</p><h3>${esc(nx.it.t)}</h3><p class="sm">${esc(MODS[nx.i].t)}${has(nx.it.id,p)?` · ${esc(NM[p])} has answered`:''}</p><span class="go">Answer it</span></a>`:`<div class="next"><p class="kicker">All caught up</p><h3>You've answered every topic.</h3><p class="sm">Send your answers to ${esc(NM[p])}, then talk through the ones you marked "Talk again".</p></div>`):''}
-  ${me?`<div class="sync"><span>${S.got[p]?`Got ${esc(NM[p])}'s answers ${esc(ago(S.got[p]))}`:`No answers from ${esc(NM[p])} yet`}</span><a href="#share">Send &amp; receive</a></div>`:''}
-  <p class="kicker">Start here</p>
-  <div class="list"><a class="mrow" href="#where"><span class="num${written===2?' done':''}">♥</span><div class="mt"><b>His &amp; Hers: where we're at</b><span class="sm">${written} of 2 written</span></div><span class="chev r"></span></a></div>
-  <p class="kicker">The conversations</p>
-  <div class="list">${MODS.map((m,i)=>i<6?row(i,m):'').join('')}</div>
-  <p class="kicker">Next steps</p>
-  <div class="list">${row(6,MODS[6])}</div>
-  ${landed?`<p class="sm" style="margin-top:16px">Where we've landed: ${esc(landed)}.</p>`:''}`;
-}
-function where(){
-  const box=s=>{const t=(S.profile[s]||{}).text||'';const cls=`side ${s}`;const lbl=s==='ours'?'Ours · both of us':`${s==='his'?'His':'Hers'} · ${NM[s]}`;
-    const editable=s==='ours'?!!me:s===me;
-    const ph=s==='hers'?"How I'm feeling about engagement right now…\nWhat I need before I'm ready to be engaged…\nWhat \"enough time together\" means to me…\nThe conversations I most want us to have…\nWhat Kiefer got right or wrong about my view…":'';
-    return `<div class="${cls}" style="${s==='ours'?'background:var(--tint)':''}"><div class="lbl"><span>${lbl}</span></div>${editable?`<textarea data-prof="${s}" style="min-height:260px" placeholder="${esc(ph)}">${esc(t)}</textarea>`:(t?`<div class="said">${esc(t)}</div>`:`<p class="empty">Not written yet.</p>`)}</div>`};
-  return `<a class="back" href="#">← Home</a><h2>His &amp; Hers: where we're at</h2><p class="lead">Each of us writes our own statement. Only you can edit yours.</p><div class="pair">${box('his')}${box('hers')}</div><div style="margin-top:12px">${box('ours')}</div>`;
-}
-function mod(i){
-  const m=MODS[i],back=`<a class="back" href="#">← All conversations</a>`;
-  const pager=()=>{const pv=i>0?MODS[i-1]:null,nx=MODS[i+1];return `<div class="pager">${pv?`<a href="#m${i-1}"><span>← Previous</span>${esc(pv.t)}</a>`:''}${nx?`<a class="nx" href="#m${i+1}"><span>Next →</span>${esc(nx.t)}</a>`:''}</div>`};
-  if(m.track)return `${back}<h2>${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p>${m.items.map(it=>{const d=!!(S.tracker[it.id]||{}).done;return `<label class="check${d?' done':''}"><input type="checkbox" data-trk="${it.id}"${d?' checked':''}><span>${esc(it.t)}</span></label>`}).join('')}${pager()}`;
-  const its=items(m),p=pt();
-  const mine=me?its.filter(x=>has(x.id,me)).length:0,theirs=p?its.filter(x=>has(x.id,p)).length:0;
-  const todo=x=>me?!has(x.id,me):!(has(x.id,'his')&&has(x.id,'hers')),both=x=>has(x.id,'his')&&has(x.id,'hers');
-  const F=[['all','All',its.length],['todo',me?'Your turn':'Not done',its.filter(todo).length],['both','Both answered',its.filter(both).length]];
-  const shown=its.filter(filt==='todo'?todo:filt==='both'?both:()=>true);
+function answers(it){const id=it.id,order=me?[me,pt()]:['his','hers'];
+ return `<div class="pair answers">${order.map(s=>{const a=ans(id,s),nm=NM[s];
+  if(s===me){const r=(S.react[id+'__'+pt()]||{}).r;
+   return `<div class="ans mine ${s}"><div class="lab"><b>Your answer</b><span data-saved="${esc(id+'__'+s)}">${a.at?'Saved '+esc(ago(a.at)):''}</span></div><textarea data-ans="${esc(id)}" aria-label="Your answer" placeholder="Write your answer…">${esc(a.text||'')}</textarea>${r&&has(id,me)?`<p class="got"><b>${esc(NM[pt()])}:</b> ${esc((REACT.find(x=>x[0]===r)||[])[1])}</p>`:''}${hist(a)}</div>`}
   let body;
-  if(!shown.length)body=`<p class="empty" style="margin-top:16px">${filt==='todo'?"Nothing left for you here.":"None yet."} <button class="link" data-filt="all">Show all</button></p>`;
-  else if(m.cats){const cats=[...Object.keys(m.cats)];its.forEach(x=>{if(x.cat&&!cats.includes(x.cat))cats.push(x.cat)});body=cats.map(c=>{const l=shown.filter(x=>x.cat===c);return l.length?`<p class="kicker">${esc(c)}</p>${l.map(card).join('')}`:''}).join('')}
-  else body=shown.map(card).join('');
-  return `${back}<p class="kicker" style="margin-top:4px">Part ${i}</p><h2>${esc(m.t)}</h2><p class="lead" style="margin-bottom:8px">${esc(m.d)}</p>
-  ${me?`<p class="sm">You've answered ${mine} of ${its.length} · ${esc(NM[p])} ${theirs} of ${its.length}</p>`:''}
-  ${rules()}
-  <div class="chips" role="group" aria-label="Show">${F.map(([k,l,n])=>`<button class="chip${filt===k?' on':''}" data-filt="${k}" aria-pressed="${filt===k}">${l} · ${n}</button>`).join('')}</div>
-  ${body}${me?addForm(m):''}
-  <div class="row" style="margin-top:8px"><button data-copy="${i}">Copy summary for a counselor</button></div>${pager()}`;
-}
+  if(!has(id,s))body=`<p class="empty">Not answered yet.</p>`;
+  else if(me&&!has(id,me)&&!reveal.has(id))body=`<p class="empty">${nm} has answered. Write yours first, then it shows here. <button class="link" data-reveal="${esc(id)}">Show anyway</button></p>`;
+  else{const r=me?(S.react[id+'__'+me]||{}).r:'';body=`<div class="txt">${esc(a.text)}</div>${me?`<div class="reacts" role="group" aria-label="React">${REACT.map(([k,l])=>`<button class="${r===k?'on':''}" data-react="${esc(id)}" data-r="${k}" aria-pressed="${r===k}">${l}</button>`).join('')}</div>`:''}${hist(a)}`}
+  return `<div class="ans theirs ${s}"><div class="lab"><b class="name ${s}">${nm}'s answer</b><span>${has(id,s)?esc(ago(a.at)):''}</span></div>${body}</div>`}).join('')}</div>`}
+function ctxBlock(it){const keys=it.ctx||CTX[it.id]||CATCTX[it.cat];if(!keys)return '';
+ const col=s=>{const a=bgOf(s);if(!a)return `<dd>${s===me?'<a href="#quiz">Take the quiz</a>':'Not shared yet'}</dd>`;const l=keys.filter(k=>a[k]&&a[k]!=='na').map(k=>`${esc(SHORT[k])}: <b>${esc(optLabel(k,a[k]))}</b>`);return `<dd>${l.length?l.join('<br>'):'Nothing related'}</dd>`};
+ if(!bgOf('his')&&!bgOf('hers'))return '';
+ return `<details class="ctx"><summary>How we each grew up with this</summary><dl><dt class="his">${NM.his}</dt><dt class="hers">${NM.hers}</dt>${col('his')}${col('hers')}</dl></details>`}
+function talk(it){const st=S.status[it.id]||{};
+ return `<section class="talk"><h3>Talk it through together</h3>${it.q?`<ul>${it.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ <p class="q2">Where did you land?</p><div class="seg" role="group" aria-label="Where did you land">${ST.map(([k,l])=>`<button class="${st.s===k?'on':''}" data-st-id="${esc(it.id)}" data-st="${k}" aria-pressed="${st.s===k}">${l}</button>`).join('')}</div>
+ <details${st.notes||st.dec||st.follow?' open':''}><summary>Notes and decisions${st.dec?' · decided':''}${st.follow?' · talk again '+esc(st.follow):''}</summary><div class="grid2"><label>Shared notes<textarea data-f="notes" data-id="${esc(it.id)}">${esc(st.notes||'')}</textarea></label><label>What we decided<textarea data-f="dec" data-id="${esc(it.id)}" style="min-height:64px">${esc(st.dec||'')}</textarea></label><label>Follow-up date<input type="date" data-f="follow" data-id="${esc(it.id)}" value="${esc(st.follow||'')}"></label></div></details></section>`}
+const rules=()=>`<details class="rules"><summary>Ground rules before we talk</summary><ul>${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`;
+function nextUp(){if(!me)return null;for(const {m,i} of convo())for(const it of items(m))if(!has(it.id,me))return {i,it};return null}
+function totals(){const all=convo().flatMap(x=>items(x.m)),p=pt();return {n:all.length,mine:me?all.filter(x=>has(x.id,me)).length:0,theirs:p?all.filter(x=>has(x.id,p)).length:0,both:all.filter(x=>has(x.id,'his')&&has(x.id,'hers')).length}}
+const pc=(a,b)=>b?Math.round(a/b*100):0;
+const rw=(href,t,sub)=>`<a class="rw" href="${href}"><div><b>${t}</b><span class="sm">${sub}</span></div><span class="chev"></span></a>`;
+
+function pick(){return `<section class="pick"><h2>Who's using this phone?</h2><p class="lead">Each of us writes on our own phone. Pick yourself once.</p>
+ <div class="who2"><button class="his" data-pick="his">${SHOW.his}</button><button class="hers" data-pick="hers">${SHOW.hers}</button></div></section>`}
+function home(){const t=totals(),nx=nextUp(),p=pt(),b=myBg(),ti=MODS.indexOf(TRACK);
+ const d=TRACK.items.filter(x=>(S.tracker[x.id]||{}).done).length,w=['his','hers'].filter(s=>String((S.profile[s]||{}).text||'').trim()).length;
+ const quizCard=!b.done?`<section class="nexthero"><p class="sm">About 4 minutes</p><h2>Start with how you grew up</h2><p class="sm" style="font-size:16px">A few taps about family, money, conflict and faith. It shapes the questions you'll see.</p><a class="primary" href="#quiz">Start</a></section>`:'';
+ return `${quizCard||`<section class="nexthero"><div class="progline"><span>Talked through together</span><span>${t.both} of ${t.n}</span></div><div class="bar"><i style="width:${pc(t.both,t.n)}%"></i></div>
+ ${nx?`<p class="sm" style="margin-top:22px">Up next · ${esc(MODS[nx.i].t)}</p><h2>${esc(nx.it.t)}</h2>${nx.it.p?`<p class="sm" style="font-size:16px">${esc(nx.it.p[0])}</p>`:''}<a class="primary" href="#m${nx.i}/${esc(nx.it.id)}">Continue</a>`:`<h2 style="margin-top:18px">You're all caught up</h2><a class="primary" href="#share">Send your answers to ${esc(NM[p])}</a>`}</section>`}
+ <h3 class="sec">Conversations</h3><div>${convo().map(({m,i})=>{const its=items(m),n=its.length;
+   if(m.gen&&!n)return rw(`#m${i}`,esc(m.t),b.done?`Opens once a background is shared`:'Unlocks after the quiz');
+   return rw(`#m${i}`,esc(m.t),`You ${its.filter(x=>has(x.id,me)).length} of ${n} · ${esc(NM[p])} ${its.filter(x=>has(x.id,p)).length} of ${n}`)}).join('')}</div>
+ <h3 class="sec">Also</h3><div>${rw('#where',"His &amp; Hers: where we're at",`${w} of 2 written`)}${rw('#quiz','How I grew up',b.done?(b.shared?`Shared with ${esc(NM[p])}`:'Private to you'):'Not started')}${rw('#m'+ti,esc(TRACK.t),`${d} of ${TRACK.items.length} done`)}</div>
+ <p class="sm sync">${S.got[p]?`Got ${esc(NM[p])}'s answers ${esc(ago(S.got[p]))}`:`No answers from ${esc(NM[p])} yet`} · <a href="#share">Send &amp; receive</a></p>`}
+
+function quiz(){const b=myBg(),a=b.a,st=steps(a),me2=me==='his'?'--his':'--hersfill';
+ const wrap=h=>`<div style="--me:var(${me2})">${h}</div>`;
+ if(qpos<0)return wrap(`<a class="back" href="#">← Home</a><section style="padding-top:8vh"><p class="sm">About 4 minutes · mostly one tap each</p><h2 style="margin:8px 0 10px">How you grew up</h2>
+  <p class="lead" style="font-size:17px">Family, money, conflict and faith. It helps explain why we each answer the way we do, and adds topics made for us.</p><p class="sm">Skip anything. You choose at the end whether ${esc(NM[pt()])} sees it.</p>
+  <button class="primary ${me==='hers'?'hers':''}" data-qgo="${Math.max(0,st.findIndex(q=>a[q.k]==null))}">${Object.keys(a).length?'Pick up where I left off':'Start'}</button></section>`);
+ if(qpos>=st.length){const rows=st.filter(q=>a[q.k]).map(q=>`<dt>${esc(SHORT[q.k])}</dt><dd>${esc(optLabel(q.k,a[q.k]))}</dd>`).join('');
+  return wrap(`<section style="padding-top:4vh"><p class="sm">All done</p><h2 style="margin:6px 0 4px">Thanks, ${esc(NM[me])}</h2><dl class="recap">${rows||'<dd>You skipped everything. That’s okay.</dd>'}</dl>
+  <p class="q2" style="margin-top:28px">Share this with ${esc(NM[pt()])}?</p><div class="opts" style="margin-top:0"><button class="opt${b.shared===true?' on':''}" data-qshare="1">Share it. It goes in my next link.</button><button class="opt${b.shared===false?' on':''}" data-qshare="0">Keep it to myself for now</button></div>
+  <button class="primary ${me==='hers'?'hers':''}" data-qdone>Go to our conversations</button><p style="text-align:center"><button class="link" data-qgo="0">Change an answer</button></p></section>`)}
+ const q=st[qpos],v=a[q.k];
+ return wrap(`<div class="qbar"><button data-qback aria-label="Back">← Back</button><div class="bar ${me==='hers'?'hers':''}"><i style="width:${pc(qpos,st.length)}%"></i></div><button data-qskip>Skip</button></div>
+ <p class="sm qsec">${esc(q.s)} · ${qpos+1} of ${st.length}</p><h2 style="margin-top:6px">${esc(qText(q,a))}</h2>
+ ${q.text?`<textarea id="qt" style="margin-top:22px;min-height:120px" placeholder="${esc(q.text)}">${esc(v||'')}</textarea><button class="primary ${me==='hers'?'hers':''}" data-qtext="${q.k}">Next</button>`
+ :`<div class="opts">${q.o.map(([k,l])=>`<button class="opt${v===k?' on':''}" data-qk="${q.k}" data-qa="${k}">${esc(l)}</button>`).join('')}</div>`}`)}
+
+function trackView(i){const m=MODS[i];return `<a class="back" href="#">← Home</a><h2>${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p>${m.items.map(it=>{const d=!!(S.tracker[it.id]||{}).done;return `<label class="check${d?' done':''}"><input type="checkbox" data-trk="${it.id}"${d?' checked':''}><span>${esc(it.t)}</span></label>`}).join('')}`}
+function addForm(m){return `<details><summary>Add your own question</summary><div class="row" style="margin-top:8px"><input id="nq" placeholder="Your question" maxlength="300">${m.cats?`<select id="nqc">${Object.keys(m.cats).map(c=>`<option>${esc(c)}</option>`).join('')}</select>`:''}<button data-addq="${m.id}">Add</button></div></details>`}
+function mod(i){const m=MODS[i];if(m.track)return trackView(i);
+ const its=items(m),mt=/^#m\d+\/(.+)$/.exec(location.hash),id=mt?decodeURIComponent(mt[1]):null;
+ if(!its.length)return `<a class="back" href="#">← Home</a><h2>${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p>${myBg().done?`<p>These topics appear once one of you shares your background.</p>`:`<p>Take the 4-minute quiz about how you grew up, and topics made for the two of you appear here.</p><a class="primary" href="#quiz">Start the quiz</a>`}`;
+ let k=its.findIndex(x=>x.id===id);if(k<0){k=me?its.findIndex(x=>!has(x.id,me)):0;if(k<0)k=0}
+ const it=its[k],h=x=>`#m${i}/${encodeURIComponent(x.id)}`,nm=MODS[i+1]&&!MODS[i+1].track?i+1:null;
+ return `<div class="focus"><a class="back" href="#">← Home</a>
+ <div class="progline" style="margin-top:6px"><span>${esc(m.t)}${it.cat?' · '+esc(it.cat):''}</span><span>${k+1} of ${its.length}</span></div>
+ <div class="segs">${its.map((x,j)=>`<a href="${h(x)}" aria-label="${esc(x.t)}" class="${has(x.id,'his')&&has(x.id,'hers')?'both':me&&has(x.id,me)?'mine':''}${j===k?' cur':''}"></a>`).join('')}</div>
+ <select class="jump" data-jump aria-label="Jump to a topic">${its.map((x,j)=>`<option value="${h(x)}"${j===k?' selected':''}>${j+1}. ${esc(x.t)}${me&&has(x.id,me)?' ✓':''}</option>`).join('')}</select>
+ <h2 class="topich">${esc(it.t)}</h2>${it.p?`<ul class="ask">${it.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${ctxBlock(it)}${answers(it)}${talk(it)}
+ <div class="extra">${rules()}${me?addForm(m):''}${it.custom&&it.by===me?`<p><button class="link" data-delq="${esc(it.id)}">Remove this question</button></p>`:''}<p><button class="link" data-copy="${i}">Copy this part as a summary for a counselor</button></p></div>
+ <div class="stepbar"><div class="wrap"><a href="${k>0?h(its[k-1]):'#'}" class="${k>0?'':'off'}">← Previous</a><a class="nx" href="${k<its.length-1?h(its[k+1]):nm!=null?'#m'+nm:'#'}">${k<its.length-1?'Next topic →':nm!=null?'Next part →':'Done →'}</a></div></div></div>`}
+function where(){
+  const box=s=>{const t=(S.profile[s]||{}).text||'',lbl=s==='ours'?'Ours, both of us':NM[s],editable=s==='ours'?!!me:s===me;
+    return `<div class="side ${s}"><div class="lbl">${lbl}${s===me?' (you)':''}</div>${editable?`<textarea data-prof="${s}" style="min-height:200px" placeholder="How I'm feeling about engagement right now…">${esc(t)}</textarea>`:(t?`<div class="said">${esc(t)}</div>`:`<p class="empty">Not written yet.</p>`)}</div>`};
+  return `<a class="back" href="#">← Home</a><h2>Where we're at</h2><p class="lead">Each of us writes our own statement. Only you can edit yours.</p>${box(me||'his')}${box(me?pt():'hers')}${box('ours')}`}
 function parking(){
   const ps=Object.entries(S.parking).filter(([,v])=>alive(v)).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
-  return `<h2 style="margin-top:12px">Parking lot</h2><p class="lead">Things that came up mid-conversation, saved for later.</p><div class="row"><input id="np" placeholder="Something to come back to" maxlength="300"><button class="his" data-addp>Add</button></div>
-  ${ps.length?ps.map(([id,p])=>`<div class="check${p.done?' done':''}"><input type="checkbox" data-pk="${esc(id)}"${p.done?' checked':''} aria-label="Done"><span style="flex:1">${esc(p.t)}</span><button class="link" data-delp="${esc(id)}">Remove</button></div>`).join(''):'<p class="empty" style="margin-top:16px">Nothing parked yet.</p>'}`;
-}
+  return `<h2 style="margin-top:14px">Parking lot</h2><p class="lead">Things that came up mid-conversation, saved for later.</p><div class="row"><input id="np" placeholder="Something to come back to" maxlength="300"><button data-addp>Add</button></div>
+  ${ps.length?ps.map(([id,p])=>`<div class="check${p.done?' done':''}"><input type="checkbox" data-pk="${esc(id)}"${p.done?' checked':''} aria-label="Done"><span style="flex:1">${esc(p.t)}</span><button class="link" data-delp="${esc(id)}">Remove</button></div>`).join(''):'<p class="empty" style="margin-top:16px">Nothing parked yet.</p>'}`}
 function journal(){
   const js=Object.entries(S.journal).filter(([,v])=>v).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
-  return `<h2 style="margin-top:12px">My private journal</h2><p class="lead">This stays on this phone. It's never included when you send your answers.</p><textarea id="nj" placeholder="What's on your heart…"></textarea><div class="row" style="margin-top:8px"><button class="his" data-addj>Save entry</button></div>
-  ${js.map(([id,j])=>`<div class="card"><div style="font-size:13px;color:var(--soft);display:flex;justify-content:space-between"><span>${esc(ago(j.at))}</span><button class="link" data-delj="${esc(id)}">Delete</button></div><div class="said">${esc(j.text)}</div></div>`).join('')}`;
-}
-function share(){
-  const pt=me?(me==='his'?'hers':'his'):null;
-  if(!me)return `<h2 style="margin-top:12px">Send &amp; receive</h2><p class="lead">Pick who you are at the top first.</p>`;
-  return `<h2 style="margin-top:12px">Send &amp; receive</h2><p class="lead">Your answers live on this phone. Nothing is uploaded anywhere. To share, send a link: everything is packed inside it.</p>
-  <div class="card"><h3>Send my answers to ${esc(NM[pt])}</h3><p class="sub">Includes your answers, your statement, and our shared notes and lists. Your journal stays here.</p><div class="row" style="margin-top:12px"><button class="${me}" data-send>Send my answers</button></div></div>
-  <div class="card"><h3>Add answers from a link</h3><p class="sub">Copy the link (press and hold it, then Copy Link), then tap the button.</p><div class="row" style="margin-top:12px"><button class="his" data-clip>Paste from clipboard</button></div><p class="sub" style="font-size:14px">Or paste it in the box:</p><textarea id="paste" placeholder="Paste the link here" style="min-height:70px;margin-top:10px"></textarea><div class="row" style="margin-top:8px"><button data-paste>Add answers</button></div>
-  <p class="sub" style="font-size:14px">${S.got[pt]?`Last added ${esc(ago(S.got[pt]))}.`:'Nothing added yet.'}</p></div>
-  <div class="card"><h3>Back up this phone</h3><p class="sub">Send yourself the same link (email or notes) and keep it. Opening it later restores your answers.</p></div>`;
-}
-function whoBar(){
-  if(!me)return `<div class="who"><b>Who's using this phone?</b><button class="his" data-pick="his">I'm Kiefer</button><button class="hers" data-pick="hers">I'm Ashley</button></div>`;
-  return `<div class="who"><span>Writing as <b style="color:var(--${me})">${NM[me]}</b> (${me==='his'?'His':'Hers'})</span><button class="link" data-switch>Not you?</button></div>`;
-}
+  return `<h2 style="margin-top:14px">My private journal</h2><p class="lead">Stays on this phone. Never included when you send your answers.</p><textarea id="nj" placeholder="What's on your heart…"></textarea><button class="primary" data-addj>Save entry</button>
+  ${js.map(([id,j])=>`<div class="card"><div class="sm" style="display:flex;justify-content:space-between"><span>${esc(ago(j.at))}</span><button class="link" data-delj="${esc(id)}">Delete</button></div><div class="said">${esc(j.text)}</div></div>`).join('')}`}
+function share(){const p=pt(),b=myBg();
+  return `<h2 style="margin-top:14px">Send &amp; receive</h2><p class="lead">Everything lives on this phone. To share, send a link with your answers packed inside.</p>
+  <button class="primary ${me==='hers'?'hers':''}" data-send>Send my answers to ${esc(NM[p])}</button>
+  <p class="sm" style="margin-top:8px">Includes your answers, reactions, statement and our shared notes${b.done&&b.shared?', plus your background':''}. Your journal${b.done&&!b.shared?' and background stay':' stays'} here.</p>
+  <h3 class="sec">Add ${esc(NM[p])}'s answers</h3><p class="sm">Copy the link they sent you (press and hold, then Copy Link), then tap Paste.</p>
+  <div class="row" style="margin-top:12px"><button data-clip>Paste from clipboard</button></div>
+  <textarea id="paste" placeholder="Or paste the link here" style="min-height:70px;margin-top:12px"></textarea><div class="row" style="margin-top:8px"><button data-paste>Add answers</button></div>
+  <p class="sm">${S.got[p]?`Last added ${esc(ago(S.got[p]))}.`:'Nothing added yet.'}</p>
+  <h3 class="sec">Back up this phone</h3><p class="sm">Send yourself the same link and keep it. Opening it later restores your answers.</p>`}
 const ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',parking:'<path d="M6 3h12v18l-6-4-6 4z"/>',share:'<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>',journal:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'};
 function draw(){
-  view=(location.hash||'').slice(1);
-  if(view.startsWith('import='))view='';
-  const mi=/^m(\d)(?:\/(.+))?$/.exec(view);
-  const base=mi?'m'+mi[1]:view;
-  if(base!==lastView){filt='all';lastView=base}
-  if(mi&&mi[2])opened.add(mi[2]);
-  $('#top').innerHTML=view===''?`<div style="padding:26px 0 0"><h1>Kiefer &amp; Ashley</h1><p class="sub">The conversations before the ring. Each of us writes our own side, on our own phone.</p>${whoBar()}</div>`
-    :`<div class="top"><a class="brand" href="#">Kiefer &amp; Ashley</a>${me?`<span class="whos">Writing as <b style="color:var(--${me})">${NM[me]}</b></span>`:''}</div>${me?'':whoBar()}`;
+  view=(location.hash||'').slice(1);if(view.startsWith('import='))view='';
+  const mi=/^m(\d+)(?:\/(.+))?$/.exec(view),base=mi?'m'+mi[1]:view;
+  if(base==='quiz'&&lastView!=='quiz'){const b=myBg();qpos=-1;if(b.done)qpos=steps(b.a).length}
+  lastView=base;
+  document.body.classList.toggle('bare',!me||view==='quiz');
+  $('#top').innerHTML=`<div class="top"><a class="brand" href="#">Kiefer &amp; Ashley</a>${me?`<span class="whos"><b class="name ${me}">${SHOW[me]}</b><button class="link" data-switch>Switch</button></span>`:''}</div>`;
   const tab=['parking','share','journal'].includes(view)?view:'';
   $('#nav').innerHTML=[['','Home','home'],['parking','Parking lot','parking'],['share','Send','share'],['journal','Journal','journal']].map(([h,l,ic])=>`<a href="#${h}" class="${tab===h?'on':''}"${tab===h?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg>${l}</a>`).join('');
-  $('#app').innerHTML=view==='where'?where():mi&&MODS[+mi[1]]?mod(+mi[1]):view==='parking'?parking():view==='journal'?journal():view==='share'?share():home();
+  $('#app').innerHTML=!me?pick():view==='quiz'?quiz():view==='where'?where():mi&&MODS[+mi[1]]?mod(+mi[1]):view==='parking'?parking():view==='journal'?journal():view==='share'?share():home();
 }
 function summary(i){
-  const m=MODS[i],out=[`${i}. ${m.t}`,''];
-  for(const it of items(m)){const st=S.status[it.id]||{};out.push(it.t);out.push(`  His (Kiefer): ${ans(it.id,'his').text||'(no answer)'}`);out.push(`  Hers (Ashley): ${ans(it.id,'hers').text||'(no answer)'}`);if(st.s)out.push(`  Status: ${(ST.find(x=>x[0]===st.s)||[])[1]}`);if(st.dec)out.push(`  Decided: ${st.dec}`);if(st.notes)out.push(`  Notes: ${st.notes}`);out.push('')}
+  const m=MODS[i],out=[m.t,''];
+  for(const it of items(m)){const st=S.status[it.id]||{};out.push(it.t);out.push(`  Kiefer: ${ans(it.id,'his').text||'(no answer)'}`);out.push(`  Ashley: ${ans(it.id,'hers').text||'(no answer)'}`);if(st.s)out.push(`  Status: ${ST_L(st.s)}`);if(st.dec)out.push(`  Decided: ${st.dec}`);if(st.notes)out.push(`  Notes: ${st.notes}`);out.push('')}
   return out.join('\n');
 }
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const go=h=>{if(location.hash===h)draw();else location.hash=h};
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.pick){me=S.me=d.pick;persist();draw();if(pendingCode){const c=pendingCode;pendingCode=null;openCode(c)}}
+  if(d.pick){me=S.me=d.pick;persist();if(pendingCode){const c=pendingCode;pendingCode=null;draw();openCode(c)}else if(!myBg().done)go('#quiz');else draw()}
   else if('switch' in d){me=S.me=null;persist();draw()}
   else if(d.reveal){reveal.add(d.reveal);draw()}
-  else if(d.filt){filt=d.filt;draw()}
   else if(d.st){const cur=(S.status[d.stId]||{}).s;saveStatus(d.stId,{s:cur===d.st?'':d.st});draw()}
+  else if(d.react){const k=d.react+'__'+me,cur=(S.react[k]||{}).r;put('react',k,{r:cur===d.r?'':d.r,at:Date.now()});draw()}
+  else if(d.qgo){qpos=+d.qgo;draw();scrollTo(0,0)}
+  else if(d.qk){const a={...myBg().a,[d.qk]:d.qa};saveBg({a});qpos=steps(a).findIndex(q=>q.k===d.qk)+1;setTimeout(()=>{draw();scrollTo(0,0)},140);b.classList.add('on')}
+  else if(d.qtext){const v=$('#qt').value.trim(),a={...myBg().a};if(v)a[d.qtext]=v;else delete a[d.qtext];saveBg({a});qpos=steps(a).findIndex(q=>q.k===d.qtext)+1;draw();scrollTo(0,0)}
+  else if('qback' in d){qpos=Math.max(-1,qpos-1);draw()}
+  else if('qskip' in d){qpos++;draw();scrollTo(0,0)}
+  else if(d.qshare){saveBg({shared:d.qshare==='1'});draw()}
+  else if('qdone' in d){saveBg({done:myBg().done||Date.now(),shared:myBg().shared===true});go('#');toast(myBg().shared?`Saved. It goes to ${NM[pt()]} in your next link.`:'Saved on this phone.')}
   else if(d.copy){const t=summary(+d.copy);navigator.clipboard.writeText(t).then(()=>toast('Summary copied'),()=>copyBox('Copy this summary',t))}
-  else if(d.addq){const v=$('#nq').value.trim();if(!v)return;const c=$('#nqc');put('custom',uid('c'),{mod:d.addq,cat:c?c.value:null,t:v,by:me,at:Date.now()});draw();toast('Question added')}
-  else if(d.delq){del('custom',d.delq);draw()}
+  else if(d.addq){const v=$('#nq').value.trim();if(!v)return;const c=$('#nqc'),id=uid('c');put('custom',id,{mod:d.addq,cat:c?c.value:null,t:v,by:me,at:Date.now()});go('#m'+MODS.findIndex(m=>m.id===d.addq)+'/'+id);toast('Question added')}
+  else if(d.delq){del('custom',d.delq);go('#m'+(/^#m(\d+)/.exec(location.hash)||[0,0])[1])}
   else if('addp' in d){const v=$('#np').value.trim();if(!v)return;put('parking',uid('p'),{t:v,done:false,by:me,at:Date.now()});draw()}
   else if(d.delp){del('parking',d.delp);draw()}
   else if('addj' in d){const v=$('#nj').value.trim();if(!v)return;put('journal',uid('j'),{text:v,at:Date.now()});draw();toast('Saved on this phone')}
@@ -412,7 +475,6 @@ document.addEventListener('click',e=>{
   else if('doimport' in d){if(pending){const n=merge(pending);pending=null;b.closest('.modal').remove();stripHash();draw();toast(n?`Added ${n} update${n===1?'':'s'}`:'Already up to date')}}
 });
 const app=$('#app');
-app.addEventListener('toggle',e=>{const id=e.target.dataset&&e.target.dataset.topic;if(id){e.target.open?opened.add(id):opened.delete(id)}},true);
 app.addEventListener('input',e=>{
   const t=e.target,d=t.dataset;
   if(d.ans&&me){const k=d.ans,v=t.value;const sv=document.querySelector(`[data-saved="${CSS.escape(k+'__'+me)}"]`);if(sv)sv.textContent='Typing…';clearTimeout(timers[k]);timers[k]=setTimeout(()=>saveAnswer(k,me,v),700)}
@@ -421,23 +483,23 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('change',e=>{
   const t=e.target,d=t.dataset;
-  if(d.f==='follow')saveStatus(d.id,{follow:t.value});
+  if('jump' in d)location.hash=t.value;
+  else if(d.f==='follow')saveStatus(d.id,{follow:t.value});
   else if(d.trk){put('tracker',d.trk,{done:t.checked,at:Date.now()});draw()}
   else if(d.pk){put('parking',d.pk,{...(S.parking[d.pk]||{}),done:t.checked,at:Date.now()});draw()}
 });
 app.addEventListener('focusout',e=>{
   const t=e.target,d=t.dataset;
-  if(d.ans&&me){clearTimeout(timers[d.ans]);const pt=me==='his'?'hers':'his',hidden=!!t.closest('.pair')?.querySelector('[data-reveal]');saveAnswer(d.ans,me,t.value);if(hidden&&has(d.ans,me)&&has(d.ans,pt))setTimeout(draw,0)}
+  if(d.ans&&me){clearTimeout(timers[d.ans]);const hidden=!!t.closest('.pair')?.querySelector('[data-reveal]'),wasEmpty=!has(d.ans,me);saveAnswer(d.ans,me,t.value);if(has(d.ans,me)&&(hidden||wasEmpty))setTimeout(()=>{const y=scrollY;draw();scrollTo(0,y)},0)}
   else if(d.f&&d.f!=='follow'){clearTimeout(timers[d.id+d.f]);if(((S.status[d.id]||{})[d.f]||'')!==t.value)saveStatus(d.id,{[d.f]:t.value})}
   else if(d.prof){clearTimeout(timers['p'+d.prof]);if(((S.profile[d.prof]||{}).text||'')!==t.value)put('profile',d.prof,{text:t.value,at:Date.now()})}
 });
-let pendingCode=null;
 function route(){
   const h=location.hash||'';
   if(h.startsWith('#import=')){const c=h.slice(8);if(!me){pendingCode=c;draw();toast('Pick who you are, then the answers will be added.');return}openCode(c)}
   draw();
 }
-addEventListener('hashchange',()=>{route();if(location.hash.startsWith('#import='))return;const m=/^#m\d\/(.+)$/.exec(location.hash),el=m&&document.getElementById('i-'+m[1]);if(el)el.scrollIntoView({block:'start'});else scrollTo(0,0)});
+addEventListener('hashchange',()=>{route();if(!location.hash.startsWith('#import='))scrollTo(0,0)});
 addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue)||S;me=S.me}catch(x){}draw()}});
 route();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

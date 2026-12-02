@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Conversations</title>
+<meta name="description" content="A private notebook for Kiefer and Ashley's conversations before engagement.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#24489a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, plain, private; two people writing in one notebook
+   IDEA: a shared notebook where each page has his ink and her ink side by side
+   PICTURE: the working app itself; every card is a His | Hers spread
+   COLOUR and TYPE: white paper, his deep ink blue, hers sun gold; Fraunces titles, Inter body
+   LAYOUT: modest header with a two-tone ribbon, sticky section links, single column of cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121319);--ink:light-dark(#1d1a17,#ece9e4);--soft:light-dark(#6a645d,#a7a29b);
+--line:light-dark(#e7e3dd,#2a2c35);--card:light-dark(#ffffff,#181a22);--tint:light-dark(#f6f4f1,#1d1f28);
+--his:light-dark(#24489a,#8fb0ff);--hisbg:light-dark(#eef2fb,#1a2238);
+--hers:light-dark(#9a6b00,#ffc94a);--hersfill:light-dark(#e8a800,#ffc94a);--hersbg:light-dark(#fff7e2,#2a2414);
+--ok:light-dark(#1f7a4d,#6fd3a0);--warn:light-dark(#b3401f,#ff9a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px;font-weight:500;line-height:1.25}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 14px}
+.ribbon{height:8px;display:flex}.ribbon i{flex:1}.ribbon i:first-child{background:var(--his)}.ribbon i:last-child{background:var(--hersfill)}
+.sub{color:var(--soft);margin:8px 0 0}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;padding:12px 14px;background:var(--tint);border-radius:12px}
+.who b{font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.scroll a{flex:none;padding:9px 12px;border-radius:999px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;min-height:40px;display:flex;align-items:center}
+.scroll a.on{background:var(--ink);color:var(--bg)}
+main{padding:24px 0 80px}
+.lead{font-size:17px;color:var(--soft);margin:10px 0 18px;max-width:64ch}
+button,.btn{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--his);outline-offset:2px}
+button.his{background:var(--his);color:var(--bg);border-color:var(--his)}
+button.hers{background:var(--hersfill);color:#1d1a17;border-color:var(--hersfill)}
+button.link{border:0;background:none;padding:0 4px;min-height:32px;color:var(--soft);text-decoration:underline}
+textarea,input,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.prompts{margin:10px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+.side{border-radius:12px;padding:12px}
+.side.his{background:var(--hisbg)}.side.hers{background:var(--hersbg)}
+.side .lbl{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.side.his .lbl{color:var(--his)}.side.hers .lbl{color:var(--hers)}
+.side textarea{background:var(--card)}
+.said{white-space:pre-wrap;font-size:15px}
+.empty{color:var(--soft);font-size:14px;font-style:italic}
+.saved{font-weight:400;color:var(--soft)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:500;font-size:15px;min-height:32px;display:flex;align-items:center}
+details ul{margin:6px 0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;font-size:13px;background:var(--tint);border:1px solid transparent}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.grid2{display:grid;gap:10px;margin-top:8px}
+.grid2 label{font-size:13px;color:var(--soft)}
+.hist{font-size:13px;color:var(--soft)}.hist p{margin:6px 0;white-space:pre-wrap}
+.cat{margin:30px 0 4px;font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>input,.row>select{flex:1 1 200px}
+.prog{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.prog .t{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.prog .t span{font-weight:400;color:var(--soft);font-size:14px;white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.bar.his i{background:var(--his)}.bar.hers i{background:var(--hersfill)}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13px;color:var(--soft)}
+.totals{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.totals div{background:var(--tint);border-radius:12px;padding:10px 14px;font-size:14px}
+.totals b{display:block;font-family:Fraunces,serif;font-size:26px;font-weight:650}
+.check{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);min-height:44px}
+.check input{width:22px;height:22px;flex:none}
+.check.done span{text-decoration:line-through;color:var(--soft)}
+.rules{background:var(--tint);border-radius:12px;padding:4px 14px 10px}
+.note{padding:10px 14px;border-radius:10px;background:var(--hersbg);font-size:14px;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:20}
+.modal>div{background:var(--card);border-radius:16px;padding:18px;width:min(640px,100%)}
+.modal textarea{min-height:300px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="ribbon"><i></i><i></i></div>
+<div class="wrap"><header><h1>Kiefer &amp; Ashley</h1><p class="sub">The conversations before the ring. Each of us writes our own side, on our own phone.</p><div id="who"></div></header></div>
+<nav><div class="wrap"><div class="scroll" id="nav"></div></div></nav>
+<div class="wrap"><main id="app"><p class="empty">Opening your notebook…</p></main></div>
+<div id="toast" role="status"></div>
+<script>
+
+{
+const NM={his:'Kiefer',hers:'Ashley'};
+const RULES=["We're on the same team. The problem is the thing in front of us, not each other.","Curiosity before conclusions: \"Help me understand\" before \"I think.\"","Repeat back what you heard before responding.","One topic per conversation. Put the rest in the parking lot.","It's okay to pause. Set a time to come back to it.","Pray before and after if that helps.","Different isn't the same as wrong."];
+const ST=[['aligned','Aligned'],['workable','Different, but workable'],['again','Talk again'],['core','Core disagreement']];
+const T=(id,t,p,q)=>({id,t,p,q});
+const MODS=[
+{id:'m0',t:'Where We Are',d:'Our starting point: what six years, mostly apart, have made of us.',items:[
+T('t0-1','Our story so far',['What has long distance given us?','What has it cost us?','How have we each changed in the last 2 years?'],['What do you miss most about being in the same place?','What are you most proud of about us?']),
+T('t0-2','What engagement means to each of us',['What is engagement for?','What should be settled before it?',"What's okay to figure out during it?"],['Is there a version of "engaged" that would feel right to both of us?'])]},
+{id:'m1',t:'Engagement & Timeline',d:'When, how, and what needs to happen first.',items:[
+T('t1-1','What "enough time together" looks like',['How many months living in the same city feels like enough?','What would we need to do together in that time (travel, a hard week, holidays with family, a budget together)?'],['Can we turn "enough time" into something concrete, with a check-in date?']),
+T('t1-2','Ending the distance',['Where could we both realistically live in the next 6 to 12 months?','Who would move, and what would it cost them?'],["What's our target date to be in the same city?"]),
+T('t1-3','Counseling: pre-engagement vs. premarital',['What would you want a counselor to help us with?','Pastor, Christian counselor, or both?'],['Can we start counseling now, while dating, and keep it going through engagement?']),
+T('t1-4','Engagement and wedding expectations',['How long an engagement?','Big wedding, small wedding, elopement?','How involved do you want to be in the proposal?'],['What matters most to each of us about the wedding day, and why?']),
+T('t1-5','Living together and physical boundaries',['What are our convictions about living together before marriage?','About physical intimacy while dating and engaged?'],['How do we honor both of our convictions while living in the same place?'])]},
+{id:'m2',t:'Faith & Beliefs',d:"Separate what's core (must agree) from what's secondary (can differ and still be one family).",items:[
+T('t2-1','How we read the Bible',['How do you understand the authority of Scripture?','Literal vs. contextual reading?','Which passages shape how you live most?'],['Where do our interpretations differ, and does it show up in daily life or mostly in ideas?']),
+T('t2-2','Faith in practice',['Church attendance, denomination, community group, serving?','Prayer and devotions together?'],['What does a shared spiritual life look like week to week?']),
+T('t2-3','Sexuality',['Our convictions about sex and marriage.','How we view and treat people whose sexuality or choices differ from our beliefs.'],['Where do we agree?','Where would a difference affect our home, kids, friendships, or church choice?']),
+T('t2-4','Alcohol and lifestyle',["What's healthy drinking to you?",'Partying, going out, nightlife?','What role should alcohol have in our home?'],['This has been a hard topic for us before. What did we learn, and what do we each need from the other now?']),
+T('t2-5','Raising a family in faith',['Kids or no kids, how many, when?','How would we raise them in faith?','School choices?'],['What do we want our kids to see in our marriage?']),
+T('t2-6','Calling and service',['How does faith shape career choices?','Missions, giving, tithing, volunteering?'],['If one of us felt called to missions, what would that mean for the other?'])]},
+{id:'m3',t:'Career, Money & Future',d:'Work, money, and where we build a life.',items:[
+T('t3-1',"Kiefer's paths",['Freelance design: turn LinkedIn presence into a client pipeline.','Business with Curtis: generate ideas together and use it to feed freelance work.','Real estate: license, experience, maybe a brokerage after about 5 years.','Missionary work: serve full time through missions.','Traditional design job: back to Teague or another design firm.','Storage business (current): small steady income, not enough for a household alone.'],['Which of these can be combined?','Which need a decision soon?','Which would require Ashley to move or change her life?']),
+T('t3-2',"Ashley's paths",['What does she want to do next?','Stay in Germany, come back, which city, which field?'],['Whose career leads in the next 2 years, and how do we take turns?']),
+T('t3-3','Where we live',['Seattle, Kentucky, Germany, somewhere new?','Near family or not?'],['Top 3 places we could both see building a life.']),
+T('t3-4','Money',['Debts, savings, spending habits, giving.','How much income do we need to feel stable?','Joint or separate accounts?'],['What does financial security look like to each of us?','How much risk (freelance, startups, missions) can we live with?']),
+T('t3-5','The 5-year picture',['Describe an ordinary Tuesday 5 years from now.'],['Where do our pictures overlap?'])]},
+{id:'m4',t:'Everyday Life & Foundations',d:'The daily habits a marriage actually runs on.',items:[
+T('t4-1','Communication and conflict',['How do you handle conflict: avoid, pursue, shut down?','What helps you feel heard?'],['Long distance trained us to keep things flat to get by. What do we want instead now?']),
+T('t4-2','Connection rhythms',['How often do we need real conversation, date nights, time alone, time with friends?'],["What's one rhythm we can start now, even before we're in the same place?"]),
+T('t4-3','Family and in-laws',['How involved are our families?','Holidays?','Expectations from parents?'],['What boundaries might we need?']),
+T('t4-4','Home and roles',['Chores, cooking, who handles what.','How do we make decisions?'],['What did our parents model that we want to keep or change?']),
+T('t4-5','Adventure and lifestyle',['Travel, outdoors, van trips, risk.','How much adventure vs. stability?'],["What's one shared adventure we want in the next year?"]),
+T('t4-6','Past hurts and trust',['Is there anything unresolved from the last six years?'],['What would help rebuild trust or closeness where it feels thin?']),
+T('t4-7','Love and appreciation',['How do you most feel loved?','What does the other person do that you rarely mention?'],['One thing each of us can do this week.'])]},
+{id:'m5',t:'Our Question List',d:'Every question gets a His answer and a Hers answer. Add your own anytime.',cats:{
+'Home & Lifestyle':['How many years until living in a house?','Horses? A little farm?','Greenhouse and garden?','Tattoos?','How do you feel about unexpected guests showing up at our home?'],
+'Kids & Parenting':['How many years until having kids?','Child vaccinations?','What type of education for our kids?','Religious teaching: church, Sunday school, godparents, youth groups?','How would we support a child who came out as gay or trans?'],
+'Money':["What's your goal income?",'Do you believe in shared accounts?','What are your investment goals?','How do you want to handle our finances overall?',"What's the most you would spend on a single purchase without consulting me first?",'How do you feel about debt: student loans, credit cards, or financing large purchases?','How do you feel about lending money to friends or family?'],
+'Faith & Worldview':['Evolution?','Politics?'],
+'Emotions & Communication':['Do you prefer to process emotions alone before discussing them, or talk things out immediately?','What is your approach to apologizing and forgiving?','How do you want to be supported in times of crisis or grief?','What are your biggest fears about marriage, and how do we address them?','How do you define a successful marriage?'],
+'Boundaries & Commitment':['How do you feel about setting boundaries with family and in-laws?','How do you feel about each of us having close friends of the opposite sex?',"What's your stance on gossip: do you vent about our relationship to friends or family?",'Is there anything you think should remain 100% private between us?','If one of us becomes seriously ill or disabled, what do you see as our responsibilities to each other?']}},
+{id:'m6',t:'Counseling & Next Steps',d:'Our shared checklist.',track:['Agree on a counselor or pastor (start while dating)','Take a couples assessment together','Set a target date to live in the same city','Define "enough time together" in concrete terms, with a check-in date','Work through Modules 0 to 4 (about one topic per week)','Both answer every question in Our Question List','Revisit the engagement conversation on our check-in date']}];
+let qn=0;const m5=MODS[5];m5.items=[];for(const [c,qs] of Object.entries(m5.cats))for(const q of qs)m5.items.push({id:'q'+(++qn),t:q,cat:c});
+MODS[6].items=MODS[6].track.map((t,i)=>({id:'k'+(i+1),t}));
+
+const COLS=['answers','status','profile','custom','parking','tracker'];
+const KEY='oc-v1';
+const blank=()=>({v:1,me:null,answers:{},status:{},profile:{},custom:{},parking:{},tracker:{},journal:{},got:{}});
+let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const b=blank();for(const k in b)if(s[k]==null)s[k]=b[k];return s}}catch(e){}return blank()})();
+let me=S.me,dirty=false,view='',pending=null;
+const reveal=new Set(),timers={};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const alive=v=>v&&!v.deleted;
+const ago=t=>{if(!t)return'';const d=new Date(t);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(timers.toast);timers.toast=setTimeout(()=>t.classList.remove('on'),2800)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Couldn't save on this device.")}}
+function put(col,id,data){S[col][id]=data;persist()}
+function del(col,id){S[col][id]=col==='journal'?undefined:{deleted:true,at:Date.now()};if(col==='journal')delete S.journal[id];persist()}
+
+const items=m=>m.items.concat(Object.entries(S.custom).filter(([,v])=>alive(v)&&v.mod===m.id).sort((a,b)=>(a[1].at||0)-(b[1].at||0)).map(([id,v])=>({id,t:String(v.t||''),cat:v.cat,custom:true,by:v.by})));
+const ans=(id,s)=>S.answers[id+'__'+s]||{};
+const has=(id,s)=>!!String(ans(id,s).text||'').trim();
+
+function saveAnswer(id,side,text){
+  const key=id+'__'+side,old=S.answers[key]||{};if((old.text||'')===text)return;
+  let hist=Array.isArray(old.hist)?old.hist.slice():[];
+  if(old.text&&Date.now()-(old.at||0)>30*60e3){hist.unshift({text:old.text,at:old.at});hist=hist.slice(0,10)}
+  put('answers',key,{text,at:Date.now(),hist});
+  const el=document.querySelector(`[data-saved="${CSS.escape(key)}"]`);if(el)el.textContent='Saved';
+}
+function saveStatus(id,patch){put('status',id,{...(S.status[id]||{}),...patch,at:Date.now()})}
+
+/* ---------- share links ---------- */
+const b64u=b=>{let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=str=>{str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const b=atob(str);return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function enc(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));
+  try{const out=await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'z.'+b64u(new Uint8Array(out))}catch(e){return 'j.'+b64u(bytes)}}
+async function dec(code){code=code.trim();const k=code.slice(0,2),bytes=unb64u(code.slice(2));let json;
+  if(k==='z.')json=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  else if(k==='j.')json=new TextDecoder().decode(bytes);else throw new Error('bad');
+  return JSON.parse(json)}
+const okId=id=>/^[A-Za-z0-9_.:-]{1,80}$/.test(id);
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const num=v=>typeof v==='number'&&isFinite(v)?v:0;
+function clean(p){
+  if(!p||typeof p!=='object'||p.v!==1||!['his','hers'].includes(p.from))throw new Error('bad');
+  const out={from:p.from,at:num(p.at)};
+  for(const c of COLS){out[c]={};const src=p[c]&&typeof p[c]==='object'?p[c]:{};
+    for(const [id,d] of Object.entries(src)){if(!okId(id)||!d||typeof d!=='object')continue;
+      if(d.deleted){out[c][id]={deleted:true,at:num(d.at)};continue}
+      let v;
+      if(c==='answers')v={text:str(d.text,20000),at:num(d.at),hist:Array.isArray(d.hist)?d.hist.slice(0,10).map(h=>({text:str(h&&h.text,20000),at:num(h&&h.at)})):[]};
+      else if(c==='status')v={s:['aligned','workable','again','core',''].includes(d.s)?d.s:'',notes:str(d.notes,20000),dec:str(d.dec,20000),follow:/^\d{4}-\d\d-\d\d$/.test(d.follow||'')?d.follow:'',at:num(d.at)};
+      else if(c==='profile')v={text:str(d.text,40000),at:num(d.at)};
+      else if(c==='custom')v={mod:str(d.mod,8),cat:d.cat==null?null:str(d.cat,80),t:str(d.t,300),by:['his','hers'].includes(d.by)?d.by:null,at:num(d.at)};
+      else if(c==='parking')v={t:str(d.t,300),done:!!d.done,by:['his','hers'].includes(d.by)?d.by:null,at:num(d.at)};
+      else v={done:!!d.done,at:num(d.at)};
+      out[c][id]=v}}
+  return out}
+function merge(p){let n=0;for(const c of COLS)for(const [id,d] of Object.entries(p[c])){const cur=S[c][id];if(!cur||num(d.at)>num(cur.at)){S[c][id]=d;n++}}
+  S.got[p.from]=Date.now();persist();return n}
+function payload(){const p={v:1,from:me,at:Date.now()};
+  for(const c of COLS){p[c]={};for(const [id,d] of Object.entries(S[c])){if(!d)continue;if(c==='answers'&&!id.endsWith('__'+me))continue;if(c==='profile'&&id===(me==='his'?'hers':'his'))continue;p[c][id]=d}}
+  return p}
+async function openCode(code){
+  try{pending=clean(await dec(code))}catch(e){toast("That link didn't work. Ask for a fresh one.");return}
+  const n=Object.keys(pending.answers).length;
+  const own=pending.from===me;
+  modal(`<h3>${own?'Restore your own answers?':`Add ${esc(NM[pending.from])}'s answers?`}</h3><p class="lead" style="margin:10px 0">${n} answer${n===1?'':'s'}, plus shared notes and lists. Newer edits win; nothing on this phone is deleted.</p><div class="row"><button class="his" data-doimport>Add them</button><button data-close>Cancel</button></div>`);
+}
+function stripHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+async function sendMine(){
+  if(!me){toast('Pick who you are first.');return}
+  const url=location.origin+location.pathname+'#import='+await enc(payload());
+  const text=`${NM[me]}'s answers for Our Conversations. Open this link to add them to your app.`;
+  try{if(navigator.share){await navigator.share({title:'Our Conversations',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it in a text to '+NM[me==='his'?'hers':'his']+'.');return}catch(e){}
+  copyBox('Copy this link and send it',url);
+}
+function modal(html){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.remove()});document.body.appendChild(d);return d}
+function copyBox(title,t){const d=modal(`<h3>${esc(title)}</h3><textarea readonly style="margin-top:10px"></textarea><div class="row" style="margin-top:10px"><button data-close>Close</button></div>`);const ta=d.querySelector('textarea');ta.value=t;ta.select()}
+
+/* ---------- views ---------- */
+function sideBox(id,s){
+  const a=ans(id,s),mine=s===me,cls=`side ${s}`,lbl=`${s==='his'?'His':'Hers'} · ${NM[s]}`;
+  if(mine)return `<div class="${cls}"><div class="lbl"><span>${lbl} (you)</span><span class="saved" data-saved="${esc(id+'__'+s)}">${a.at?'Saved '+esc(ago(a.at)):''}</span></div><textarea data-ans="${esc(id)}" aria-label="Your answer" placeholder="Write your answer…">${esc(a.text||'')}</textarea>${hist(a)}</div>`;
+  let body;
+  if(!has(id,s))body=`<p class="empty">Not answered yet${me?`, or not sent to you yet`:''}.</p>`;
+  else if(me&&!has(id,me)&&!reveal.has(id))body=`<p class="empty">${NM[s]} has answered. Write yours first, then it shows here.</p><button class="link" data-reveal="${esc(id)}">Show anyway</button>`;
+  else body=`<div class="said">${esc(a.text)}</div>${hist(a)}`;
+  return `<div class="${cls}"><div class="lbl"><span>${lbl}</span><span class="saved">${a.at&&has(id,s)?esc(ago(a.at)):''}</span></div>${body}</div>`;
+}
+function hist(a){const h=Array.isArray(a.hist)?a.hist:[];return h.length?`<details class="hist"><summary>Earlier versions (${h.length})</summary>${h.map(x=>`<p><b>${esc(ago(x.at))}</b><br>${esc(x.text)}</p>`).join('')}</details>`:''}
+function card(it){
+  const st=S.status[it.id]||{};
+  return `<article class="card" id="i-${esc(it.id)}"><h3>${esc(it.t)}</h3>
+  ${it.p?`<ul class="prompts">${it.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <div class="pair">${sideBox(it.id,'his')}${sideBox(it.id,'hers')}</div>
+  ${it.q?`<details><summary>Talk it through together</summary><ul>${it.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
+  <div class="chips" role="group" aria-label="Status">${ST.map(([k,l])=>`<button class="chip${st.s===k?' on':''}" data-st-id="${esc(it.id)}" data-st="${k}" aria-pressed="${st.s===k}">${l}</button>`).join('')}</div>
+  <details${st.notes||st.dec||st.follow?' open':''}><summary>Our notes${st.dec?' · decided':''}${st.follow?' · talk again '+esc(st.follow):''}</summary><div class="grid2">
+   <label>Shared notes<textarea data-f="notes" data-id="${esc(it.id)}">${esc(st.notes||'')}</textarea></label>
+   <label>What we decided<textarea data-f="dec" data-id="${esc(it.id)}" style="min-height:64px">${esc(st.dec||'')}</textarea></label>
+   <label>Follow-up date<input type="date" data-f="follow" data-id="${esc(it.id)}" value="${esc(st.follow||'')}"></label></div></details>
+  ${it.custom&&it.by===me?`<button class="link" data-delq="${esc(it.id)}">Remove this question</button>`:''}</article>`;
+}
+const rules=()=>`<details class="rules"><summary>Ground rules before we talk</summary><ul>${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`;
+function addForm(m){return `<div class="card"><h3>Add a question</h3><div class="row" style="margin-top:10px"><input id="nq" placeholder="Your question" maxlength="300">${m.cats?`<select id="nqc">${Object.keys(m.cats).map(c=>`<option>${esc(c)}</option>`).join('')}</select>`:''}<button class="his" data-addq="${m.id}">Add</button></div></div>`}
+function home(){
+  const all=MODS.slice(0,6).flatMap(items);const c={};for(const it of all){const s=(S.status[it.id]||{}).s;if(s)c[s]=(c[s]||0)+1}
+  const pct=(a,b)=>b?Math.round(a/b*100):0,pt=me?(me==='his'?'hers':'his'):null;
+  return `<p class="lead">Each of us answers privately on our own phone. When you're ready, send your answers to the other person with a link. Once both have answered, the answers sit side by side.</p>
+  ${me?`<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>${S.got[pt]?`Last got ${esc(NM[pt])}'s answers ${esc(ago(S.got[pt]))}.`:`You haven't received ${esc(NM[pt])}'s answers yet.`}</span><a class="btn" href="#share" style="display:flex;align-items:center;text-decoration:none">Send &amp; receive</a></div>`:''}
+  <div class="totals">${ST.map(([k,l])=>`<div><b>${c[k]||0}</b>${l}</div>`).join('')}</div>
+  <a class="prog" href="#where"><div class="t">His &amp; Hers: where we're at<span>${['his','hers'].filter(s=>String((S.profile[s]||{}).text||'').trim()).length}/2 written</span></div></a>
+  ${MODS.map((m,i)=>{
+    if(m.track){const d=m.items.filter(it=>(S.tracker[it.id]||{}).done).length;return `<a class="prog" href="#m${i}"><div class="t">${i}. ${esc(m.t)}<span>${d}/${m.items.length} done</span></div><div class="bar his"><i style="width:${pct(d,m.items.length)}%"></i></div></a>`}
+    const its=items(m),h=its.filter(x=>has(x.id,'his')).length,s=its.filter(x=>has(x.id,'hers')).length;
+    return `<a class="prog" href="#m${i}"><div class="t">${i}. ${esc(m.t)}<span>${its.length} topics</span></div><div class="bars"><span>Kiefer</span><div class="bar his"><i style="width:${pct(h,its.length)}%"></i></div><span>Ashley</span><div class="bar hers"><i style="width:${pct(s,its.length)}%"></i></div></div></a>`}).join('')}
+  <a class="prog" href="#parking"><div class="t">Parking lot<span>${Object.values(S.parking).filter(p=>alive(p)&&!p.done).length} open</span></div></a>
+  <a class="prog" href="#journal"><div class="t">My private journal<span>Never leaves this phone</span></div></a>`;
+}
+function where(){
+  const box=s=>{const t=(S.profile[s]||{}).text||'';const cls=`side ${s}`;const lbl=s==='ours'?'Ours · both of us':`${s==='his'?'His':'Hers'} · ${NM[s]}`;
+    const editable=s==='ours'?!!me:s===me;
+    const ph=s==='hers'?"How I'm feeling about engagement right now…\nWhat I need before I'm ready to be engaged…\nWhat \"enough time together\" means to me…\nThe conversations I most want us to have…\nWhat Kiefer got right or wrong about my view…":'';
+    return `<div class="${cls}" style="${s==='ours'?'background:var(--tint)':''}"><div class="lbl"><span>${lbl}</span></div>${editable?`<textarea data-prof="${s}" style="min-height:260px" placeholder="${esc(ph)}">${esc(t)}</textarea>`:(t?`<div class="said">${esc(t)}</div>`:`<p class="empty">Not written yet.</p>`)}</div>`};
+  return `<h2>His &amp; Hers: where we're at</h2><p class="lead">Each of us writes our own statement. Only you can edit yours.</p><div class="pair">${box('his')}${box('hers')}</div><div style="margin-top:12px">${box('ours')}</div>`;
+}
+function mod(i){
+  const m=MODS[i];
+  if(m.track)return `<h2>${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p>${m.items.map(it=>{const d=!!(S.tracker[it.id]||{}).done;return `<label class="check${d?' done':''}"><input type="checkbox" data-trk="${it.id}"${d?' checked':''}><span>${esc(it.t)}</span></label>`}).join('')}`;
+  const its=items(m);let body;
+  if(m.cats){const cats=[...Object.keys(m.cats)];its.forEach(x=>{if(x.cat&&!cats.includes(x.cat))cats.push(x.cat)});body=cats.map(c=>`<h3 class="cat">${esc(c)}</h3>${its.filter(x=>x.cat===c).map(card).join('')}`).join('')}
+  else body=its.map(card).join('');
+  return `<h2>${i}. ${esc(m.t)}</h2><p class="lead">${esc(m.d)}</p><div class="row" style="margin-bottom:12px">${rules()}</div><button data-copy="${i}">Copy summary</button>${body}${me?addForm(m):''}`;
+}
+function parking(){
+  const ps=Object.entries(S.parking).filter(([,v])=>alive(v)).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
+  return `<h2>Parking lot</h2><p class="lead">Things that came up mid-conversation, saved for later.</p><div class="row"><input id="np" placeholder="Something to come back to" maxlength="300"><button class="his" data-addp>Add</button></div>
+  ${ps.length?ps.map(([id,p])=>`<div class="check${p.done?' done':''}"><input type="checkbox" data-pk="${esc(id)}"${p.done?' checked':''} aria-label="Done"><span style="flex:1">${esc(p.t)}</span><button class="link" data-delp="${esc(id)}">Remove</button></div>`).join(''):'<p class="empty" style="margin-top:16px">Nothing parked yet.</p>'}`;
+}
+function journal(){
+  const js=Object.entries(S.journal).filter(([,v])=>v).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+  return `<h2>My private journal</h2><p class="lead">This stays on this phone. It's never included when you send your answers.</p><textarea id="nj" placeholder="What's on your heart…"></textarea><div class="row" style="margin-top:8px"><button class="his" data-addj>Save entry</button></div>
+  ${js.map(([id,j])=>`<div class="card"><div style="font-size:13px;color:var(--soft);display:flex;justify-content:space-between"><span>${esc(ago(j.at))}</span><button class="link" data-delj="${esc(id)}">Delete</button></div><div class="said">${esc(j.text)}</div></div>`).join('')}`;
+}
+function share(){
+  const pt=me?(me==='his'?'hers':'his'):null;
+  if(!me)return `<h2>Send &amp; receive</h2><p class="lead">Pick who you are at the top first.</p>`;
+  return `<h2>Send &amp; receive</h2><p class="lead">Your answers live on this phone. Nothing is uploaded anywhere. To share, send a link: everything is packed inside it.</p>
+  <div class="card"><h3>Send my answers to ${esc(NM[pt])}</h3><p class="sub">Includes your answers, your statement, and our shared notes and lists. Your journal stays here.</p><div class="row" style="margin-top:12px"><button class="${me}" data-send>Send my answers</button></div></div>
+  <div class="card"><h3>Add ${esc(NM[pt])}'s answers</h3><p class="sub">Tap the link they sent. If it opens in the wrong app or browser, paste it here instead.</p><textarea id="paste" placeholder="Paste the link here" style="min-height:70px;margin-top:10px"></textarea><div class="row" style="margin-top:8px"><button data-paste>Add answers</button></div>
+  <p class="sub" style="font-size:14px">${S.got[pt]?`Last added ${esc(ago(S.got[pt]))}.`:'Nothing added yet.'}</p></div>
+  <div class="card"><h3>Back up this phone</h3><p class="sub">Send yourself the same link (email or notes) and keep it. Opening it later restores your answers.</p></div>`;
+}
+function whoBar(){
+  if(!me)return `<div class="who"><b>Who's using this phone?</b><button class="his" data-pick="his">I'm Kiefer</button><button class="hers" data-pick="hers">I'm Ashley</button></div>`;
+  return `<div class="who"><span>Writing as <b style="color:var(--${me})">${NM[me]}</b> (${me==='his'?'His':'Hers'})</span><button class="link" data-switch>Not you?</button></div>`;
+}
+function draw(){
+  view=(location.hash||'').slice(1);
+  if(view.startsWith('import='))view='';
+  $('#who').innerHTML=whoBar();
+  const links=[['','Home'],['where','His & Hers'],...MODS.map((m,i)=>['m'+i,`${i}. ${m.t}`]),['parking','Parking lot'],['share','Send & receive'],['journal','Journal']];
+  $('#nav').innerHTML=links.map(([h,l])=>`<a href="#${h}" class="${view===h?'on':''}">${esc(l)}</a>`).join('');
+  const mi=/^m(\d)$/.exec(view);
+  $('#app').innerHTML=view==='where'?where():mi&&MODS[+mi[1]]?mod(+mi[1]):view==='parking'?parking():view==='journal'?journal():view==='share'?share():home();
+}
+function summary(i){
+  const m=MODS[i],out=[`${i}. ${m.t}`,''];
+  for(const it of items(m)){const st=S.status[it.id]||{};out.push(it.t);out.push(`  His (Kiefer): ${ans(it.id,'his').text||'(no answer)'}`);out.push(`  Hers (Ashley): ${ans(it.id,'hers').text||'(no answer)'}`);if(st.s)out.push(`  Status: ${(ST.find(x=>x[0]===st.s)||[])[1]}`);if(st.dec)out.push(`  Decided: ${st.dec}`);if(st.notes)out.push(`  Notes: ${st.notes}`);out.push('')}
+  return out.join('\n');
+}
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.pick){me=S.me=d.pick;persist();draw();if(pendingCode){const c=pendingCode;pendingCode=null;openCode(c)}}
+  else if('switch' in d){me=S.me=null;persist();draw()}
+  else if(d.reveal){reveal.add(d.reveal);draw()}
+  else if(d.st){const cur=(S.status[d.stId]||{}).s;saveStatus(d.stId,{s:cur===d.st?'':d.st});draw()}
+  else if(d.copy){const t=summary(+d.copy);navigator.clipboard.writeText(t).then(()=>toast('Summary copied'),()=>copyBox('Copy this summary',t))}
+  else if(d.addq){const v=$('#nq').value.trim();if(!v)return;const c=$('#nqc');put('custom',uid('c'),{mod:d.addq,cat:c?c.value:null,t:v,by:me,at:Date.now()});draw();toast('Question added')}
+  else if(d.delq){del('custom',d.delq);draw()}
+  else if('addp' in d){const v=$('#np').value.trim();if(!v)return;put('parking',uid('p'),{t:v,done:false,by:me,at:Date.now()});draw()}
+  else if(d.delp){del('parking',d.delp);draw()}
+  else if('addj' in d){const v=$('#nj').value.trim();if(!v)return;put('journal',uid('j'),{text:v,at:Date.now()});draw();toast('Saved on this phone')}
+  else if(d.delj){del('journal',d.delj);draw()}
+  else if('send' in d)sendMine();
+  else if('paste' in d){const v=$('#paste').value;const i=v.indexOf('#import=');openCode(i>=0?v.slice(i+8):v)}
+  else if('doimport' in d){if(pending){const n=merge(pending);pending=null;b.closest('.modal').remove();stripHash();draw();toast(n?`Added ${n} update${n===1?'':'s'}`:'Already up to date')}}
+});
+const app=$('#app');
+app.addEventListener('input',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.ans&&me){const k=d.ans,v=t.value;const sv=document.querySelector(`[data-saved="${CSS.escape(k+'__'+me)}"]`);if(sv)sv.textContent='Typing…';clearTimeout(timers[k]);timers[k]=setTimeout(()=>saveAnswer(k,me,v),700)}
+  else if(d.f&&d.f!=='follow'){const k=d.id+d.f,v=t.value;clearTimeout(timers[k]);timers[k]=setTimeout(()=>saveStatus(d.id,{[d.f]:v}),700)}
+  else if(d.prof){const v=t.value,s=d.prof;clearTimeout(timers['p'+s]);timers['p'+s]=setTimeout(()=>put('profile',s,{text:v,at:Date.now()}),700)}
+});
+app.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.f==='follow')saveStatus(d.id,{follow:t.value});
+  else if(d.trk){put('tracker',d.trk,{done:t.checked,at:Date.now()});draw()}
+  else if(d.pk){put('parking',d.pk,{...(S.parking[d.pk]||{}),done:t.checked,at:Date.now()});draw()}
+});
+app.addEventListener('focusout',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.ans&&me){clearTimeout(timers[d.ans]);const pt=me==='his'?'hers':'his',hidden=!!t.closest('.pair')?.querySelector('[data-reveal]');saveAnswer(d.ans,me,t.value);if(hidden&&has(d.ans,me)&&has(d.ans,pt))setTimeout(draw,0)}
+  else if(d.f&&d.f!=='follow'){clearTimeout(timers[d.id+d.f]);if(((S.status[d.id]||{})[d.f]||'')!==t.value)saveStatus(d.id,{[d.f]:t.value})}
+  else if(d.prof){clearTimeout(timers['p'+d.prof]);if(((S.profile[d.prof]||{}).text||'')!==t.value)put('profile',d.prof,{text:t.value,at:Date.now()})}
+});
+let pendingCode=null;
+function route(){
+  const h=location.hash||'';
+  if(h.startsWith('#import=')){const c=h.slice(8);if(!me){pendingCode=c;draw();toast('Pick who you are, then the answers will be added.');return}openCode(c)}
+  draw();
+}
+addEventListener('hashchange',()=>{route();if(!location.hash.startsWith('#import='))scrollTo(0,0)});
+addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue)||S;me=S.me}catch(x){}draw()}});
+route();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

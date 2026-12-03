@@ -95,7 +95,6 @@ ul.ask{margin:8px 0 0;padding-left:20px;font-size:16px;color:var(--soft)}ul.ask 
 .reacts button{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px}
 .reacts button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .got{margin-top:8px;font-size:14px;color:var(--soft)}.got b{color:var(--ink);font-weight:600}
-.hist{font-size:13px;color:var(--soft)}.hist p{margin:6px 0;white-space:pre-wrap}
 .talk{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
 .talk ul{margin:10px 0 0;padding-left:20px}
 .q2{font-weight:600;margin:22px 0 10px}
@@ -255,7 +254,7 @@ const CATCTX={'Money':['fin','talk','lesson'],'Emotions & Communication':['confl
 const COLS=['answers','status','profile','custom','parking','tracker','react','bg'];
 const KEY='oc-v1';
 const blank=()=>({v:1,me:null,answers:{},status:{},profile:{},custom:{},parking:{},tracker:{},react:{},bg:{},journal:{},got:{}});
-let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const b=blank();for(const k in b)if(s[k]==null)s[k]=b[k];return s}}catch(e){}return blank()})();
+let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const b=blank();for(const k in b)if(s[k]==null)s[k]=b[k];for(const a of Object.values(s.answers||{}))if(a)delete a.hist;return s}}catch(e){}return blank()})();
 let me=S.me,view='',lastView=null,pending=null,pendingCode=null,qpos=-1;
 const reveal=new Set(),timers={};
 const $=s=>document.querySelector(s);
@@ -278,9 +277,7 @@ const has=(id,s)=>!!String(ans(id,s).text||'').trim();
 
 function saveAnswer(id,side,text){
   const key=id+'__'+side,old=S.answers[key]||{};if((old.text||'')===text)return;
-  let hist=Array.isArray(old.hist)?old.hist.slice():[];
-  if(old.text&&Date.now()-(old.at||0)>30*60e3){hist.unshift({text:old.text,at:old.at});hist=hist.slice(0,10)}
-  put('answers',key,{text,at:Date.now(),hist});
+  put('answers',key,{text,at:Date.now()});
   const el=document.querySelector(`[data-saved="${CSS.escape(key)}"]`);if(el)el.textContent='Saved';
 }
 function saveStatus(id,patch){put('status',id,{...(S.status[id]||{}),...patch,at:Date.now()})}
@@ -305,7 +302,7 @@ function clean(p){
     for(const [id,d] of Object.entries(src)){if(!okId(id)||!d||typeof d!=='object')continue;
       if(d.deleted){out[c][id]={deleted:true,at:num(d.at)};continue}
       let v;
-      if(c==='answers')v={text:str(d.text,20000),at:num(d.at),hist:Array.isArray(d.hist)?d.hist.slice(0,10).map(h=>({text:str(h&&h.text,20000),at:num(h&&h.at)})):[]};
+      if(c==='answers')v={text:str(d.text,20000),at:num(d.at)};
       else if(c==='status')v={s:['aligned','workable','again','core',''].includes(d.s)?d.s:'',notes:str(d.notes,20000),dec:str(d.dec,20000),follow:/^\d{4}-\d\d-\d\d$/.test(d.follow||'')?d.follow:'',at:num(d.at)};
       else if(c==='profile')v={text:str(d.text,40000),at:num(d.at)};
       else if(c==='custom')v={mod:str(d.mod,8),cat:d.cat==null?null:str(d.cat,80),t:str(d.t,300),by:['his','hers'].includes(d.by)?d.by:null,at:num(d.at)};
@@ -344,15 +341,14 @@ function copyBox(title,t){const d=modal(`<h3>${esc(title)}</h3><textarea readonl
 /* ---------- views ---------- */
 const ST_L=k=>(ST.find(x=>x[0]===k)||[])[1]||'';
 const REACT=[['same','Same here'],['love','Love this'],['talk',"Let's talk"]];
-function hist(a){const h=Array.isArray(a.hist)?a.hist:[];return h.length?`<details class="hist"><summary>Earlier versions (${h.length})</summary>${h.map(x=>`<p><b>${esc(ago(x.at))}</b><br>${esc(x.text)}</p>`).join('')}</details>`:''}
 function answers(it){const id=it.id,order=me?[me,pt()]:['his','hers'];
  return `<div class="pair answers">${order.map(s=>{const a=ans(id,s),nm=NM[s];
   if(s===me){const r=(S.react[id+'__'+pt()]||{}).r;
-   return `<div class="ans mine ${s}"><div class="lab"><b>Your answer</b><span data-saved="${esc(id+'__'+s)}">${a.at?'Saved '+esc(ago(a.at)):''}</span></div><textarea data-ans="${esc(id)}" aria-label="Your answer" placeholder="Write your answer…">${esc(a.text||'')}</textarea>${r&&has(id,me)?`<p class="got"><b>${esc(NM[pt()])}:</b> ${esc((REACT.find(x=>x[0]===r)||[])[1])}</p>`:''}${hist(a)}</div>`}
+   return `<div class="ans mine ${s}"><div class="lab"><b>Your answer</b><span data-saved="${esc(id+'__'+s)}">${a.at?'Saved '+esc(ago(a.at)):''}</span></div><textarea data-ans="${esc(id)}" aria-label="Your answer" placeholder="Write your answer…">${esc(a.text||'')}</textarea>${r&&has(id,me)?`<p class="got"><b>${esc(NM[pt()])}:</b> ${esc((REACT.find(x=>x[0]===r)||[])[1])}</p>`:''}</div>`}
   let body;
   if(!has(id,s))body=`<p class="empty">Not answered yet.</p>`;
   else if(me&&!has(id,me)&&!reveal.has(id))body=`<p class="empty">${nm} has answered. Write yours first to see it. <button class="link" data-reveal="${esc(id)}">Show anyway</button></p>`;
-  else{const r=me?(S.react[id+'__'+me]||{}).r:'';body=`<div class="txt">${esc(a.text)}</div>${me?`<div class="reacts" role="group" aria-label="React">${REACT.map(([k,l])=>`<button class="${r===k?'on':''}" data-react="${esc(id)}" data-r="${k}" aria-pressed="${r===k}">${l}</button>`).join('')}</div>`:''}${hist(a)}`}
+  else{const r=me?(S.react[id+'__'+me]||{}).r:'';body=`<div class="txt">${esc(a.text)}</div>${me?`<div class="reacts" role="group" aria-label="React">${REACT.map(([k,l])=>`<button class="${r===k?'on':''}" data-react="${esc(id)}" data-r="${k}" aria-pressed="${r===k}">${l}</button>`).join('')}</div>`:''}`}
   return `<div class="ans theirs ${s}"><div class="lab"><b class="name ${s}">${nm}'s answer</b><span>${has(id,s)?esc(ago(a.at)):''}</span></div>${body}</div>`}).join('')}</div>`}
 function ctxBlock(it){const keys=it.ctx||CTX[it.id]||CATCTX[it.cat];if(!keys)return '';
  const col=s=>{const a=bgOf(s);if(!a)return `<dd>${s===me?'<a href="#quiz">Take the quiz</a>':'Not shared yet'}</dd>`;const l=keys.filter(k=>a[k]&&a[k]!=='na').map(k=>`${esc(SHORT[k])}: <b>${esc(optLabel(k,a[k]))}</b>`);return `<dd>${l.length?l.join('<br>'):'Nothing on this'}</dd>`};

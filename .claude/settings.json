@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X PUT repos/kieferhowland-Design/our-conversations/pulls/*/merge *)",
+      "Bash(gh api -X PUT repos/kieferhowland-design/our-conversations/pulls/*/merge *)"
+    ]
+  }
+}
